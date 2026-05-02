@@ -1,0 +1,10 @@
+Idea applicazione web progetto
+
+Tema: forum/social per i gamedev, si possono creare post con foto e link a pagine steam/itch e le persone possono commentare e recensire.
+
+Desktop-First (per semplicità di sviluppo)
+
+2 tipi di utenti: Sviluppatore e Giocatore, alla creazione dell'account si può scegliere quale essere (anche entrambi), essere sviluppatore permette di creare post e visualizzarli ma non di pubblicare commenti/recensioni, essere Giocatore permette di visualizzare poste e pubblicare commenti/recensioni ma non di creare post. L'utente guest potrà visualizzare i post ma senza interagire (se necessario implementare un utente senza registrazione).
+
+Funzionalità di ricerca: ricerca post.
+
