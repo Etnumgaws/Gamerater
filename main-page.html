@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NomeApp</title>
+</head>
+
+<body>
+    <header>
+        <a href="/main-page.html"><img src="https://placehold.co/50" alt="app logo"></a>
+        <!-- Inserire poi action quando ci sara backend-->
+        <form action="">
+            <input type="search" name="searchbar" id="searchbar" placeholder="Cerca...">
+            <!-- Da creare con il js in base ai tag esistenti nel db-->
+            <select name="tag" id="tag">
+                <option value="">Tag</option>
+                <option value="roguelike">Roguelike</option>
+                <option value="roguelite">Roguelite</option>
+                <option value="strategy">Strategy</option>
+            </select>
+            <button><img src="placeholders/search-lens.png" alt="search lens"
+                    style="height: 10px; width: 10px;"></button>
+        </form>
+        <button>Login</button>
+    </header>
+
+    <main>
+        <header>
+            <h1>Post piu recenti</h1>
+        </header>
+        <!-- Esempio di post da creare con il js in futuro-->
+        <article>
+            <header>
+                <h2>Nome Gioco</h2>
+                <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
+                <a href="https://store.steampowered.com/"><img src="placeholders/steam-logo.png" alt="steam logo"
+                        style="height: 40px; width: 50px;"></a>
+                <a href="https://itch.io/"><img src="placeholders/itch-logo.svg" alt="itch.io logo"
+                        style="height: 40px; width: 50px;"></a>
+                <!-- Punta alla pagina dello user che ha creato il post-->
+                <p>by <a href="/user">Utente 34045493</a></p>
+            </header>
+            <section>
+                <p>Short description</p>
+                <p>Screenshots</p>
+                <img src="placeholders/itch-logo.svg" alt="gamename-screenshot1">
+                <img src="placeholders/itch-logo.svg" alt="gamename-screenshot2">
+                <p>Tags:</p>
+                <ul>
+                    <li><a href="main-page.html?tag=roguelike">Roguelike</a></li>
+                    <li><a href="main-page.html?tag=strategy">Strategy</a></li>
+                </ul>
+            </section>
+            <!-- Solo le due piu recenti-->
+            <footer>
+                <h3>Recensioni</h3>
+                <article>
+                    <p>Utente 58782</p>
+                    <p>1/5</p>
+                    <p>Fa schifo</p>
+                </article>
+            </footer>
+        </article>
+    </main>
+</body>
+
+</html>
