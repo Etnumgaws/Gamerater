@@ -7,53 +7,67 @@
     <link rel="shortcut icon" href="../assets/logo.svg" type="image/x-icon">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="../css/style.css">
-    <title>NomeApp</title>
+    <title>Gamerater</title>
 </head>
 
 <body>
-    <header class="d-flex align-items-center p-3">
+    <header class="d-flex align-items-center p-3 nav">
 
         <!--Sinistra-->
-        <div>
-            <a href="/main-page.html">
+        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+            <a href="main-page.html">
                 <img src="../assets/logo.svg" alt="app logo">
             </a>
+            <img src="../assets/name.svg" alt="app name">
         </div>
 
         <!--Centro-->
         <div class="d-flex justify-content-center flex-grow-1">
-            <form action="" class="d-flex gap-2 w-25">
-                <input type="search" name="searchbar" id="searchbar" placeholder="Cerca..."
+            <form action="" class="d-flex gap-2">
+                <input type="search" name="q" id="searchbar" placeholder="Cerca..."
                     class="form-control flex-grow-1">
                 <!-- Da creare con il js in base ai tag esistenti nel db-->
-                <select name="tag" id="tag">
+                <!-- Chiedere al prof se posso usare Choices.js-->
+                <input list="tag" name="tag" class="form-control w-50" placeholder="Cerca Tag...">
+                <datalist id="tag">
                     <option value="">Tag</option>
-                    <option value="roguelike">Roguelike</option>
-                    <option value="roguelite">Roguelite</option>
-                    <option value="strategy">Strategy</option>
-                </select>
-                <button><img src="../assets/placeholders/search-lens.png" alt="search lens"
-                        style="height: 10px; width: 10px;"></button>
+                    <option value="roguelike">roguelike</option>
+                    <option value="roguelite">roguelite</option>
+                    <option value="strategy">strategy</option>
+                </datalist>
+                <button class="btn btn-outline-dark">
+                    <i class="bi bi-search"></i>
+                </button>
             </form>
         </div>
         <!-- Inserire poi action quando ci sara backend-->
 
-        <button>Login</button>
+        <!--Destra-->
+        <div style="min-width: 200px; display: flex; justify-content: flex-end;">
+            <a class="btn btn-outline-dark" href="login.html">Login</a>
+        </div>
     </header>
 
     <main class="container mt-4">
         <header class="mb-5">
             <h1>Post piu recenti</h1>
         </header>
-        
+
         <!-- Esempio di post da creare con il js in futuro-->
         <section class="post-container d-flex flex-column gap-4 align-items-stretch">
-            <article class="post rounded-4 py-4 px-4">
-
-                <header class="mb-4">
+            <!--Fare il post cliccabile per aprire la pagina completa del post-->
+            <article class="post card shadow-lg rounded-3 p-3">
+                <header class="post-header mb-2 px-2 pt-2 card">
                     <div class="d-flex gap-4 justify-content-between">
-                        <h2 class="mb-3">Nome Gioco</h2>
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h2 class="mb-3">Nome Gioco</h2>
+                            <div class="d-flex gap-4">
+                                <span>by</span>
+                                <a class="link-utente" href="">Utente 34045493</a>
+                            </div>
+                        </div>
                         <div class="d-flex gap-4">
                             <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
                             <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
@@ -64,91 +78,174 @@
                     </div>
 
                     <!-- Punta alla pagina dello user che ha creato il post-->
-                    <p>by <a href="/user">Utente 34045493</a></p>
                 </header>
 
                 <section>
-                    <p>Short description</p>
-                    <p>Screenshots</p>
-                    <img src="placeholders/itch-logo.svg" alt="gamename-screenshot1">
-                    <img src="placeholders/itch-logo.svg" alt="gamename-screenshot2">
-                    <p>Tags:</p>
-                    <ul>
-                        <li><a href="main-page.html?tag=roguelike">Roguelike</a></li>
-                        <li><a href="main-page.html?tag=strategy">Strategy</a></li>
-                    </ul>
+                    <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
+                    <h3>Screenshots</h3>
+                    <div class="screenshot-wrapper mb-3">
+                        <button class="scroll-btn left">&lt;</button>
+                        <div class="screenshot-track">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                        </div>
+                        <button class="scroll-btn right">&gt;</button>
+                    </div>
+
+                    <h3 class="mb-3">Tags:</h3>
+                    <div class="d-flex gap-2 mb-3">
+                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="main-page.html?tag=roguelike">Roguelike</a>
+                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="main-page.html?tag=strategy">Strategy</a>
+                    </div>
                 </section>
                 <!-- Solo le due piu recenti-->
                 <footer>
-                    <h3>Recensioni</h3>
-                    <article>
-                        <p>Utente 58782</p>
-                        <p>1/5</p>
-                        <p>Fa schifo</p>
+                    <h3 class="mb-3">Recensioni recenti</h3>
+                    <article class="negativa card px-2 py-2 mb-3">
+                        <h4>Utente 58782</h4>
+                        <p class="my-0">Fa schifo</p>
+                    </article>
+                    <article class="positiva card px-2 py-2">
+                        <h4>Utente 34211</h4>
+                        <p class="my-0">Fa schifo ma bello</p>
                     </article>
                 </footer>
             </article>
-            <article class="post rounded-4 py-4 px-4">
-                <header>
-                    <h2>Nome Gioco</h2>
-                    <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-                    <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
-                            style="height: 30px; width: 30px;"></a>
-                    <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
-                            style="height: 30px; width: 30px;"></a>
+            <!--Fare il post cliccabile per aprire la pagina completa del post-->
+            <article class="post card shadow-lg rounded-3 p-3">
+                <header class="post-header mb-2 px-2 pt-2 card">
+                    <div class="d-flex gap-4 justify-content-between">
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h2 class="mb-3">Nome Gioco</h2>
+                            <div class="d-flex gap-4">
+                                <span>by</span>
+                                <a class="link-utente" href="">Utente 34045493</a>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
+                            <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
+                                    style="height: 40px;"></a>
+                            <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
+                                    style="height: 40px;"></a>
+                        </div>
+                    </div>
+
                     <!-- Punta alla pagina dello user che ha creato il post-->
-                    <p>by <a href="/user">Utente 34045493</a></p>
                 </header>
+
                 <section>
-                    <p>Short description</p>
-                    <p>Screenshots</p>
-                    <img src="placeholders/itch-logo.svg" alt="gamename-screenshot1">
-                    <img src="placeholders/itch-logo.svg" alt="gamename-screenshot2">
-                    <p>Tags:</p>
-                    <ul>
-                        <li><a href="main-page.html?tag=roguelike">Roguelike</a></li>
-                        <li><a href="main-page.html?tag=strategy">Strategy</a></li>
-                    </ul>
+                    <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
+                    <h3>Screenshots</h3>
+                    <div class="screenshot-wrapper mb-3">
+                        <button class="scroll-btn left">&lt;</button>
+                        <div class="screenshot-track">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                        </div>
+                        <button class="scroll-btn right">&gt;</button>
+                    </div>
+
+                    <h3 class="mb-3">Tags:</h3>
+                    <div class="d-flex gap-2 mb-3">
+                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="main-page.html?tag=roguelike">Roguelike</a>
+                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="main-page.html?tag=strategy">Strategy</a>
+                    </div>
                 </section>
                 <!-- Solo le due piu recenti-->
                 <footer>
-                    <h3>Recensioni</h3>
-                    <article>
-                        <p>Utente 58782</p>
-                        <p>1/5</p>
-                        <p>Fa schifo</p>
+                    <h3 class="mb-3">Recensioni recenti</h3>
+                    <article class="negativa card px-2 py-2 mb-3">
+                        <h4>Utente 58782</h4>
+                        <p class="my-0">Fa schifo</p>
+                    </article>
+                    <article class="positiva card px-2 py-2">
+                        <h4>Utente 34211</h4>
+                        <p class="my-0">Fa schifo ma bello</p>
                     </article>
                 </footer>
             </article>
-            <article class="post rounded-4 py-4 px-4">
-                <header>
-                    <h2>Nome Gioco</h2>
-                    <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-                    <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
-                            style="height: 30px; width: 30px;"></a>
-                    <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
-                            style="height: 30px; width: 30px;"></a>
+            <!--Fare il post cliccabile per aprire la pagina completa del post-->
+            <article class="post card shadow-lg rounded-3 p-3">
+                <header class="post-header mb-2 px-2 pt-2 card">
+                    <div class="d-flex gap-4 justify-content-between">
+                        <div class="d-flex align-items-baseline gap-2">
+                            <h2 class="mb-3">Nome Gioco</h2>
+                            <div class="d-flex gap-4">
+                                <span>by</span>
+                                <a class="link-utente" href="">Utente 34045493</a>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-4">
+                            <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
+                            <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
+                                    style="height: 40px;"></a>
+                            <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
+                                    style="height: 40px;"></a>
+                        </div>
+                    </div>
+
                     <!-- Punta alla pagina dello user che ha creato il post-->
-                    <p>by <a href="/user">Utente 34045493</a></p>
                 </header>
+
                 <section>
-                    <p>Short description</p>
-                    <p>Screenshots</p>
-                    <img src="placeholders/itch-logo.svg" alt="gamename-screenshot1">
-                    <img src="placeholders/itch-logo.svg" alt="gamename-screenshot2">
-                    <p>Tags:</p>
-                    <ul>
-                        <li><a href="main-page.html?tag=roguelike">Roguelike</a></li>
-                        <li><a href="main-page.html?tag=strategy">Strategy</a></li>
-                    </ul>
+                    <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
+                    <h3>Screenshots</h3>
+                    <div class="screenshot-wrapper mb-3">
+                        <button class="scroll-btn left">&lt;</button>
+                        <div class="screenshot-track">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
+                        </div>
+                        <button class="scroll-btn right">&gt;</button>
+                    </div>
+
+                    <h3 class="mb-3">Tags:</h3>
+                    <div class="d-flex gap-2 mb-3">
+                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="main-page.html?tag=roguelike">Roguelike</a>
+                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="main-page.html?tag=strategy">Strategy</a>
+                    </div>
                 </section>
                 <!-- Solo le due piu recenti-->
                 <footer>
-                    <h3>Recensioni</h3>
-                    <article>
-                        <p>Utente 58782</p>
-                        <p>1/5</p>
-                        <p>Fa schifo</p>
+                    <h3 class="mb-3">Recensioni recenti</h3>
+                    <article class="negativa card px-2 py-2 mb-3">
+                        <h4>Utente 58782</h4>
+                        <p class="my-0">Fa schifo</p>
+                    </article>
+                    <article class="positiva card px-2 py-2">
+                        <h4>Utente 34211</h4>
+                        <p class="my-0">Fa schifo ma bello</p>
                     </article>
                 </footer>
             </article>

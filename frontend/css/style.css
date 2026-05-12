@@ -1,3 +1,76 @@
-.post{
-    background-color: bisque;
+body {
+    background-color: rgb(27, 25, 25);
+    color:blanchedalmond;
+}
+
+a:focus {
+    outline: none;
+}
+
+.nav {
+    background-color: deepskyblue;
+}
+
+.post {
+    background-color: rgb(32, 49, 49);
+    color:blanchedalmond;
+}
+
+.post-header {
+    background-color: rgb(61, 94, 94);
+    color:blanchedalmond;
+}
+
+.link-utente {
+    text-decoration: none;
+    color:blanchedalmond;
+}
+
+.link-utente:hover {
+    text-decoration: underline;
+}
+
+.screenshot-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.screenshot-track {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px;
+}
+
+.screenshot-track img {
+    height: 140px;
+    width: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    flex: 0 0 auto;
+}
+
+.scroll-btn {
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    width: 30px;
+    height: 30px;
+    font-size: large;
+    cursor: pointer;
+}
+
+.negativa {
+    background-color: rgb(231, 82, 45);
+}
+
+.positiva {
+    background-color: greenyellow;
+}
+
+.tag-card {
+    color: blanchedalmond;
+    background-color:rgb(61, 94, 94);
 }
