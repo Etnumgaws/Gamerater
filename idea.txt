@@ -8,3 +8,5 @@ Desktop-First (per semplicità di sviluppo)
 
 Funzionalità di ricerca: ricerca post.
 
+
+SECONDO UTENTE: amministratore

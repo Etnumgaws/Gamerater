@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/logo.svg" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Sign up</title>
+</head>
+
+<body>
+
+    <header class="d-flex align-items-center p-3 nav">
+
+        <!--Sinistra-->
+        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+            <a href="main-page.html">
+                <img src="../assets/logo.svg" alt="app logo">
+            </a>
+            <img src="../assets/name.svg" alt="app name">
+        </div>
+
+        <!--Centro-->
+        <div class="d-flex justify-content-center flex-grow-1">
+            <form action="" class="d-flex gap-2">
+                <input type="search" name="q" id="searchbar" placeholder="Cerca..."
+                    class="form-control flex-grow-1">
+                <!-- Da creare con il js in base ai tag esistenti nel db-->
+                <!-- Chiedere al prof se posso usare Choices.js-->
+                <input list="tag" name="tag" class="form-control w-50" placeholder="Cerca Tag...">
+                <datalist id="tag">
+                    <option value="">Tag</option>
+                    <option value="roguelike">roguelike</option>
+                    <option value="roguelite">roguelite</option>
+                    <option value="strategy">strategy</option>
+                </datalist>
+                <button class="btn btn-outline-dark">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
+        <!-- Inserire poi action quando ci sara backend-->
+
+        <!--Destra-->
+        <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
+            <a class="btn btn-outline-dark" href="">+ Post</a>
+            <a class="btn btn-outline-dark" href="login.html">Login</a>
+        </div>
+    </header>
+
+    <main class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+<!--Fare validation password lunghezza e caratteri speciali etc..-->
+    <form class="d-flex flex-column gap-2 card px-3 py-2" action="">
+        <label for="email">Email</label>
+        <input class="form-control-lg" type="email" name="email" id="email" required>
+        <label for="password">Password</label>
+        <input class="form-control-lg" type="password" name="password" id="password" required>
+        <button class="btn btn-outline-dark mt-4 mb-2" type="submit">Sign up</button>
+
+        <div class="d-flex justify-content-center mb-2">
+            <a href="login.html">Login?</a>
+        </div>
+    </form>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous">
+    </script>
+</body>
+</html>

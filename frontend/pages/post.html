@@ -4,60 +4,146 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="../assets/logo.svg" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
     <title>NomePost</title>
 </head>
 
-<body>
-    <header>
-        <a href="/main-page.html"><img src="https://placehold.co/50" alt="app logo"></a>
+<body class="post-page">
+    <header class="d-flex align-items-center p-3 nav">
+
+        <!--Sinistra-->
+        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+            <a href="main-page.html">
+                <img src="../assets/logo.svg" alt="app logo">
+            </a>
+            <img src="../assets/name.svg" alt="app name">
+        </div>
+
+        <!--Centro-->
+        <div class="d-flex justify-content-center flex-grow-1">
+            <form action="" class="d-flex gap-2">
+                <input type="search" name="q" id="searchbar" placeholder="Cerca..." class="form-control flex-grow-1">
+                <!-- Da creare con il js in base ai tag esistenti nel db-->
+                <!-- Chiedere al prof se posso usare Choices.js-->
+                <input list="tag" name="tag" class="form-control w-50" placeholder="Cerca Tag...">
+                <datalist id="tag">
+                    <option value="">Tag</option>
+                    <option value="roguelike">roguelike</option>
+                    <option value="roguelite">roguelite</option>
+                    <option value="strategy">strategy</option>
+                </datalist>
+                <button class="btn btn-outline-dark">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+        </div>
         <!-- Inserire poi action quando ci sara backend-->
-        <form action="">
-            <input type="search" name="searchbar" id="searchbar" placeholder="Cerca...">
-            <!-- Da creare con il js in base ai tag esistenti nel db-->
-            <select name="tag" id="tag">
-                <option value="">Tag</option>
-                <option value="roguelike">Roguelike</option>
-                <option value="roguelite">Roguelite</option>
-                <option value="strategy">Strategy</option>
-            </select>
-            <button><img src="placeholders/search-lens.png" alt="search lens"
-                    style="height: 10px; width: 10px;"></button>
-        </form>
-        <button>Login</button>
+
+        <!--Destra-->
+        <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
+            <a class="btn btn-outline-dark" href="">+ Post</a>
+            <a class="btn btn-outline-dark" href="login.html">Login</a>
+        </div>
     </header>
     <main>
-        <header>
-            <h1>NomePost</h1>
-            <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-            <a href="https://store.steampowered.com/"><img src="placeholders/steam-logo.png" alt="steam logo"
-                    style="height: 40px; width: 50px;"></a>
-            <a href="https://itch.io/"><img src="placeholders/itch-logo.svg" alt="itch.io logo"
-                    style="height: 40px; width: 50px;"></a>
+        <header class="mb-2 px-2 pt-2">
+            <div class="d-flex gap-4 justify-content-between">
+                <div class="d-flex align-items-baseline gap-2">
+                    <h2 class="mb-3">Nome Gioco</h2>
+                    <div class="d-flex gap-4">
+                        <span>by</span>
+                        <a class="link-utente font-chiaro" href="">Utente 34045493</a>
+                    </div>
+                </div>
+                <div class="d-flex gap-4">
+                    <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
+                    <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
+                            style="height: 40px;"></a>
+                    <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
+                            style="height: 40px;"></a>
+                </div>
+            </div>
+
             <!-- Punta alla pagina dello user che ha creato il post-->
-            <p>by <a href="/user">Utente 34045493</a></p>
         </header>
+
         <section>
-            <p>Post long description Lorem ipsum dolor sit amet consectetur adipisicing elit. Ad assumenda consectetur
-                consequuntur quis, enim minima id tempora eius ipsa quam et aperiam quibusdam vitae repellendus
-                dignissimos
-                non culpa quasi nobis?</p>
-            <p>Screenshots</p>
-            <img src="placeholders/itch-logo.svg" alt="gamename-screenshot1">
-            <img src="placeholders/itch-logo.svg" alt="gamename-screenshot2">
-            <p>Tags:</p>
-            <ul>
-                <li><a href="main-page.html?tag=roguelike">Roguelike</a></li>
-                <li><a href="main-page.html?tag=strategy">Strategy</a></li>
-            </ul>
+            <p class="ps-2 lh-lg">Long description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut
+                aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis
+                maiores delectus similique nisi harum quibusdam culpa nulla Lorem ipsum dolor sit amet consectetur, adipisicing elit. Aut aliquid ex nesciunt obcaecati qui similique. Velit aliquam hic, labore esse ratione ex aliquid! Accusantium dolor odio id pariatur voluptas quae! Lorem ipsum dolor sit amet consectetur adipisicing elit. Animi labore libero recusandae rerum quisquam omnis maiores mollitia architecto quod, ratione voluptatum aut ipsa soluta, iusto iste esse molestias modi cum! Lorem, ipsum dolor sit amet consectetur adipisicing elit. Animi asperiores eligendi perspiciatis voluptatum! Ab deleniti maiores, modi earum neque voluptates, eum laudantium praesentium suscipit aliquam voluptatem in sed rerum consequuntur.</p>
+            <h3>Screenshots</h3>
+            <div class="screenshot-wrapper mb-3">
+                <button class="scroll-btn left">&lt;</button>
+                <!--valutare se renderle premibili per aprirle grandi con un overlay-->
+                <div class="screenshot-track">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot1">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                    <img src="https://placehold.co/480x280" alt="gamename-screenshot2">
+                </div>
+                <button class="scroll-btn right">&gt;</button>
+            </div>
+
+            <h3 class="mb-3">Tags:</h3>
+            <div class="d-flex gap-2 mb-3">
+                <a class="card tag-card shadow-sm text-decoration-none px-2 py-1"
+                    href="main-page.html?tag=roguelike">Roguelike</a>
+                <a class="card tag-card shadow-sm text-decoration-none px-2 py-1"
+                    href="main-page.html?tag=strategy">Strategy</a>
+            </div>
         </section>
-        <footer>
-            <h2>Recensioni</h2>
-            <!-- apre l'overlay di creazione review-->
-            <button>+ Aggiungi</button>
-            <article>
-                <p>Utente 58782</p>
-                <p>1/5</p>
-                <p>Fa schifo</p>
+        <!--Mettere la data?-->
+        <footer class="d-flex flex-column gap-3 container">
+            <h3 class="mb-3">Recensioni</h3>
+            <article class="negativa card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Fa schifo</p>
+            </article>
+            <article class="positiva card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Fa schifo ma bello</p>
+            </article>
+            <article class="positiva card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Facere dolore possimus, inventore accusantium ut ex quibusdam veniam nisi quas, molestiae vero eum nulla tempora aspernatur perferendis autem sint ea? Commodi.
+                Sapiente illum consectetur voluptatum dolorum quo nulla aspernatur laborum! Necessitatibus, sapiente adipisci! Incidunt error dignissimos nobis temporibus facere magnam vel fugit ab, debitis aperiam placeat nostrum praesentium aut iure quisquam?
+                Quo illo dolorum soluta nulla ad accusamus nemo, aliquam facilis accusantium aliquid assumenda. Quisquam et delectus aspernatur aliquam rem rerum, ea libero, eveniet necessitatibus velit neque laudantium dolorum! Exercitationem, ea.
+                Sequi ex alias, libero quis laborum, suscipit delectus vel atque mollitia dolorum, error maxime perferendis iure repellendus eaque enim! Fugit quam quibusdam debitis, alias facere neque illo laudantium qui saepe?</p>
+            </article>
+            <article class="negativa card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Debitis aut, dolorem quisquam fugit placeat consectetur, temporibus non voluptates sapiente incidunt animi quo dicta, sequi fuga dolores accusantium expedita. Corporis, iure.
+                Eum dicta sunt cupiditate beatae repudiandae, sequi rerum, sit sint et distinctio error veritatis corrupti. Fuga hic quam eaque animi. Vero voluptatem unde sed ab, provident voluptatibus minima perferendis hic.
+                Aperiam, assumenda. Iusto quasi aspernatur ea molestiae non. Ipsam ipsum incidunt harum quis, ea suscipit voluptatibus fuga placeat repellat laboriosam! Corrupti, a quaerat cum quas officia voluptas repellendus aut at!</p>
+            </article>
+            <article class="positiva card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione saepe nihil libero tempora voluptates maxime doloribus adipisci pariatur. Maxime dolorum recusandae placeat rem esse minima eligendi quisquam sapiente sint vel!
+                Eaque laudantium at provident a porro ipsa rem inventore magni. Soluta modi voluptatem provident quibusdam ipsam placeat commodi numquam praesentium ullam, omnis tempora consequuntur nostrum animi aliquam aliquid. Deleniti, ullam.</p>
+            </article>
+            <article class="negativa card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Fa schifo</p>
+            </article>
+            <article class="negativa card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Fa schifo</p>
+            </article>
+            <article class="negativa card px-2 py-2 mb-2">
+                <h4><a class="link-utente font-scuro" href="">Utente 34211</a></h4>
+                <p class="my-0">Fa schifo</p>
             </article>
         </footer>
     </main>
@@ -92,6 +178,10 @@
         </form>
     </section>
     -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
+        </script>
 </body>
 
 </html>

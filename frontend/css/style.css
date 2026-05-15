@@ -1,6 +1,6 @@
 body {
     background-color: rgb(27, 25, 25);
-    color:blanchedalmond;
+    color:rgb(255, 244, 230);
 }
 
 a:focus {
@@ -13,17 +13,24 @@ a:focus {
 
 .post {
     background-color: rgb(32, 49, 49);
-    color:blanchedalmond;
+    color:rgb(255, 244, 230);
 }
 
 .post-header {
     background-color: rgb(61, 94, 94);
-    color:blanchedalmond;
+    color:rgb(255, 244, 230);
+}
+
+.font-chiaro{
+    color:rgb(255, 244, 230);
+}
+
+.font-scuro{
+    color:black;
 }
 
 .link-utente {
     text-decoration: none;
-    color:blanchedalmond;
 }
 
 .link-utente:hover {
@@ -45,8 +52,6 @@ a:focus {
 }
 
 .screenshot-track img {
-    height: 140px;
-    width: 240px;
     object-fit: cover;
     border-radius: 8px;
     flex: 0 0 auto;
@@ -71,6 +76,11 @@ a:focus {
 }
 
 .tag-card {
-    color: blanchedalmond;
+    color: rgb(255, 244, 230);
     background-color:rgb(61, 94, 94);
+}
+
+.post-page {
+    background-color: rgb(61, 94, 94);
+    color:rgb(255, 244, 230);
 }
