@@ -48,21 +48,24 @@
 
         <!--Destra-->
         <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
-            <a class="btn btn-outline-dark" href="">+ Post</a>
-            <a class="btn btn-outline-dark" href="login.html">Login</a>
         </div>
     </header>
 
     <main class="d-flex justify-content-center align-items-center" style="height: 80vh;">
-<!--Fare validation password lunghezza e caratteri speciali etc..-->
-    <form class="d-flex flex-column gap-2 card px-3 py-2" action="">
-        <label for="email">Email</label>
-        <input class="form-control-lg" type="email" name="email" id="email" required>
-        <label for="password">Password</label>
-        <input class="form-control-lg" type="password" name="password" id="password" required>
-        <button class="btn btn-outline-dark mt-4 mb-2" type="submit">Login</button>
-
-        <div class="d-flex justify-content-center mb-2">
+    <!--Fare validation password lunghezza e caratteri speciali etc..-->
+    <form class="d-flex flex-column gap-2 card px-3 py-2 dark-bg font-chiaro justify-content-between" style="width: 20vw; height: 35vh;" action="">
+        <div class="d-flex flex-column gap-3">
+            <div class="d-flex flex-column gap-2">
+                <label for="email">Email</label>
+                <input class="form-control" type="email" name="email" id="email" required>
+            </div>
+            <div class="d-flex flex-column gap-2">
+                <label for="password">Password</label>
+                <input class="form-control" type="password" name="password" id="password" required>
+            </div>
+        </div>
+        <div class="d-flex flex-column align-items-center">
+            <button class="btn btn-outline-dark mt-4 mb-2 light-bg font-chiaro" style="width: 100%;" type="submit">Login</button>
             <a href="signup.html">Sign up?</a>
         </div>
     </form>

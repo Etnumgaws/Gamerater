@@ -57,16 +57,6 @@ a:focus {
     flex: 0 0 auto;
 }
 
-.scroll-btn {
-    background: rgba(0,0,0,0.5);
-    color: white;
-    border: none;
-    width: 30px;
-    height: 30px;
-    font-size: large;
-    cursor: pointer;
-}
-
 .negativa {
     background-color: rgb(231, 82, 45);
 }
@@ -80,7 +70,18 @@ a:focus {
     background-color:rgb(61, 94, 94);
 }
 
-.post-page {
+.btn-dark-bg {
+    background-color: rgb(32, 49, 49);
+}
+
+.btn-light-bg {
     background-color: rgb(61, 94, 94);
-    color:rgb(255, 244, 230);
+}
+
+.dark-bg {
+    background-color: rgb(32, 49, 49);
+}
+
+.light-bg {
+    background-color: rgb(61, 94, 94);
 }

@@ -47,11 +47,10 @@
 
         <!--Destra-->
         <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
-            <a class="btn btn-outline-dark" href="">+ Post</a>
             <a class="btn btn-outline-dark" href="login.html">Login</a>
         </div>
     </header>
-    <main class="container mt-4">
+    <main class="container my-4">
         <header class="mb-5">
             <h1>Post di Utente 3404593</h1>
         </header>
@@ -85,7 +84,7 @@
                     <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
                     <h3>Screenshots</h3>
                     <div class="screenshot-wrapper mb-3">
-                        <button class="scroll-btn left">&lt;</button>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&lt;</button>
                         <div class="screenshot-track">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
@@ -100,7 +99,7 @@
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
                         </div>
-                        <button class="scroll-btn right">&gt;</button>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
                     </div>
 
                     <h3 class="mb-3">Tags:</h3>
@@ -149,7 +148,7 @@
                     <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
                     <h3>Screenshots</h3>
                     <div class="screenshot-wrapper mb-3">
-                        <button class="scroll-btn left">&lt;</button>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&lt;</button>
                         <div class="screenshot-track">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
@@ -164,7 +163,7 @@
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
                         </div>
-                        <button class="scroll-btn right">&gt;</button>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
                     </div>
 
                     <h3 class="mb-3">Tags:</h3>
@@ -213,7 +212,7 @@
                     <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
                     <h3>Screenshots</h3>
                     <div class="screenshot-wrapper mb-3">
-                        <button class="scroll-btn left">&lt;</button>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&lt;</button>
                         <div class="screenshot-track">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
@@ -228,7 +227,7 @@
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
                             <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
                         </div>
-                        <button class="scroll-btn right">&gt;</button>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
                     </div>
 
                     <h3 class="mb-3">Tags:</h3>
@@ -254,32 +253,30 @@
     </main>
 
     <!--Overlay creazione post-->
-    <!--
     <section>
-        <h3>Nuovo Post</h3>
-        <button>X</button>
-        <form action="POST">
-            <fieldset>
-                <input type="text" name="nome-post" id="nome-post" placeholder="Nome del gioco">
-                <input type="text" name="short-desc" id="short-desc" placeholder="Descrizione breve">
-                <textarea type="text" name="desc" id="desc" placeholder="Descrizione completa"></textarea>
+        <form action="" class="form-control d-flex flex-column gap-2 dark-bg font-chiaro px-3 py-3">
+            <span>Questa finestra non sara' visibile ma comparira' quando si preme il bottone + Post</span>
+            <h2>Crea Post</h2>
+            <fieldset class="d-flex flex-column gap-4">
+                <input type="text" name="nome-post" id="nome-post" placeholder="Nome del gioco" class="form-control">
+                <textarea type="text" name="short-desc" id="short-desc" placeholder="Descrizione breve" class="form-control " rows="2"></textarea>
+                <textarea type="text" name="desc" id="desc" placeholder="Descrizione completa" class="form-control" rows="5"></textarea>
             </fieldset>
-            <fieldset>
+            <fieldset class="d-flex flex-column gap-2">
                 <label for="screenshots">Screenshots</label>
-                <input type="file" name="screenshots" id="screenshots" accept="image/png, image/jpeg" multiple>
+                <input class="form-control" type="file" name="screenshots" id="screenshots" accept="image/png, image/jpeg" multiple>
             </fieldset>
-            <fieldset>
+            <fieldset class="d-flex flex-column gap-4">
                 <label for="tag">Tag</label>
-                <select name="tag" id="tag">
+                <select class="form-control" name="tag" id="tag">
                     <option value="">Tag</option>
                     <option value="roguelike">Roguelike</option>
                     <option value="strategy">Strategy</option>
                 </select>
             </fieldset>
-            <button type="submit">Invia</button>
+            <button class="btn btn-outline-dark btn-light-bg font-chiaro" type="submit">Invia</button>
         </form>
     </section>
-    -->
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
