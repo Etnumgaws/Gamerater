@@ -120,7 +120,7 @@ router.get("/:id", (req, res) => {
         WHERE posts.id = ?
         ORDER BY created_at desc
     `;
-
+    
     db.get(query, [postId],
         (err, post) => {
             if(err) {
