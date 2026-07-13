@@ -1,6 +1,10 @@
 const sqlite = require("sqlite3").verbose();
+const path = require("path");
 
-const db = new sqlite.Database("./db/database.db", (err) => {
+const dbPath = path.join(__dirname, "database.db");
+
+
+const db = new sqlite.Database(dbPath, (err) => {
     if (err) {
         console.error("Errore apertura database:", err.message);
     } else {

@@ -1,0 +1,3 @@
+UPDATE posts
+SET created_at = CURRENT_TIMESTAMP
+WHERE id = 3;

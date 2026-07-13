@@ -54,6 +54,8 @@ a:focus {
 .screenshot-track img {
     object-fit: cover;
     border-radius: 8px;
+    width: 240px;
+    height: 140px;
     flex: 0 0 auto;
 }
 
