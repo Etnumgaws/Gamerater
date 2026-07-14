@@ -52,15 +52,19 @@
 
     <main class="d-flex justify-content-center align-items-center" style="height: 80vh;">
     <!--Fare validation password lunghezza e caratteri speciali etc..-->
-    <form class="d-flex flex-column gap-2 card px-3 py-2 dark-bg font-chiaro justify-content-between" style="width: 20vw; height: 35vh;" action="">
+    <form id="registration-form" class="d-flex flex-column gap-2 card px-3 py-2 dark-bg font-chiaro justify-content-between" style="width: 20vw; height: 40vh;">
         <div class="d-flex flex-column gap-3">
             <div class="d-flex flex-column gap-2">
+                <label for="username">Username</label>
+                <input class="form-control" id="username" type="text" required>
+            </div>
+            <div class="d-flex flex-column gap-2">
                 <label for="email">Email</label>
-                <input class="form-control" type="email" name="email" id="email" required>
+                <input class="form-control" type="email" id="email" required>
             </div>
             <div class="d-flex flex-column gap-2">
                 <label for="password">Password</label>
-                <input class="form-control" type="password" name="password" id="password" required>
+                <input class="form-control" type="password" id="password" required>
             </div>
         </div>
         <div class="d-flex flex-column align-items-center">
@@ -74,5 +78,7 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous">
     </script>
+    <script src="../js/api.js"></script>
+    <script src="../js/register.js"></script>
 </body>
 </html>

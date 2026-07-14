@@ -46,13 +46,14 @@
         <!-- Inserire poi action quando ci sara backend-->
 
         <!--Destra-->
-        <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
-            <a class="btn btn-outline-dark" href="login.html">Login</a>
+        <div id="user-buttons"
+            style="min-width: 200px; display: flex; justify-content: flex-end"
+            class="gap-2">
         </div>
     </header>
     <main class="container my-4">
         <header class="mb-5">
-            <h1 id="page-name" >Post di Utente 3404593</h1>
+            <h1 id="page-name"></h1>
         </header>
 
         <!-- Esempio di post da creare con il js in futuro-->
@@ -60,38 +61,13 @@
         </section>
     </main>
 
-    <!--Overlay creazione post-->
-    <section>
-        <form action="" class="form-control d-flex flex-column gap-2 dark-bg font-chiaro px-3 py-3">
-            <span>Questa finestra non sara' visibile ma comparira' quando si preme il bottone + Post</span>
-            <h2>Crea Post</h2>
-            <fieldset class="d-flex flex-column gap-4">
-                <input type="text" name="nome-post" id="nome-post" placeholder="Nome del gioco" class="form-control">
-                <textarea type="text" name="short-desc" id="short-desc" placeholder="Descrizione breve" class="form-control " rows="2"></textarea>
-                <textarea type="text" name="desc" id="desc" placeholder="Descrizione completa" class="form-control" rows="5"></textarea>
-            </fieldset>
-            <fieldset class="d-flex flex-column gap-2">
-                <label for="screenshots">Screenshots</label>
-                <input class="form-control" type="file" name="screenshots" id="screenshots" accept="image/png, image/jpeg" multiple>
-            </fieldset>
-            <fieldset class="d-flex flex-column gap-4">
-                <label for="tag">Tag</label>
-                <select class="form-control" name="tag" id="tag">
-                    <option value="">Tag</option>
-                    <option value="roguelike">Roguelike</option>
-                    <option value="strategy">Strategy</option>
-                </select>
-            </fieldset>
-            <button class="btn btn-outline-dark btn-light-bg font-chiaro" type="submit">Invia</button>
-        </form>
-    </section>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
         </script>
 
     <script src="../js/api.js"></script>
     <script src="../js/user.js"></script>
+    <script src="../js/header.js"></script>
 
     <template id="post-template">
         <article class="post card shadow-lg rounded-3 p-3">
@@ -99,15 +75,9 @@
                 <div class="d-flex gap-4 justify-content-between">
                     <div class="d-flex align-items-baseline gap-2">
                         <h2 class="title mb-3">Nome Gioco</h2>
-                        <div class="d-flex gap-4">
-                            <span>by</span>
-                            <!-- Punta alla pagina dello user (verra generata con fetch) che ha creato il post-->
-                            <a class="username link-utente font-chiaro" href="pages/user-page.html">Utente
-                                34045493</a>
-                        </div>
                     </div>
                     <div class="d-flex gap-4 align-items-center">
-                        <a class="post-link btn btn-outline-dark" href="pages/post.html">Apri post</a>
+                        <a class="post-link btn btn-outline-light" href="pages/post.html">Apri post</a>
                         <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
                         <a class="steam-link" href="https://store.steampowered.com/"><img src="../assets/steam.svg"
                                 alt="steam logo" style="height: 40px" /></a>

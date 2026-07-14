@@ -7,6 +7,28 @@ document.addEventListener("DOMContentLoaded", async () => {
     posts.forEach(post => {
         container.append(createPost(post));
     });
+
+    const overlay = document.getElementById("create-post-overlay");
+    const newPostBtn = document.getElementById("new-post-btn");
+    const closeOverlay = document.getElementById("close-overlay");
+
+    if (newPostBtn && overlay) {
+
+        newPostBtn.addEventListener("click", () => {
+            overlay.classList.remove("hidden");
+        });
+
+    }
+
+
+    if (closeOverlay && overlay) {
+
+        closeOverlay.addEventListener("click", () => {
+            overlay.classList.add("hidden");
+        });
+
+    }
+
 });
 
 function createPost(post) {
@@ -17,6 +39,7 @@ function createPost(post) {
         .cloneNode(true);
 
     template.querySelector(".title").textContent = post.title;
+
     const userLink = template.querySelector(".username");
     userLink.textContent = post.username;
     userLink.href = `pages/user-page.html?id=${post.user_id}`;
@@ -25,14 +48,14 @@ function createPost(post) {
     postLink.href = `pages/post.html?id=${post.id}`;
 
     const steamLink = template.querySelector(".steam-link")
-    if (post.steam_link){
+    if (post.steam_link) {
         steamLink.href = post.steam_link;
     } else {
         steamLink.remove();
     }
 
     const itchLink = template.querySelector(".itch-link")
-    if (post.itch_link){
+    if (post.itch_link) {
         itchLink.href = post.itch_link;
     } else {
         itchLink.remove();
@@ -43,7 +66,7 @@ function createPost(post) {
     const screenshotWrapper = template.querySelector(".screenshot-wrapper-div");
     const screenshotTrack = template.querySelector(".screenshot-track");
 
-    if(post.screenshots.length != 0) {
+    if (post.screenshots.length != 0) {
         post.screenshots.forEach(screenshot => {
 
             const img = document.createElement("img");
@@ -56,12 +79,12 @@ function createPost(post) {
     } else {
         screenshotWrapper.remove();
     }
-    
+
 
     const tagContainer = template.querySelector(".tag-container");
 
     post.tags.forEach(tag => {
-        
+
         const a = document.createElement("a");
 
         a.href = `index.html?tag=${tag}`;
@@ -74,7 +97,7 @@ function createPost(post) {
 
     const reviewContainer = template.querySelector(".review-container");
 
-    if(post.reviews.length != 0) {
+    if (post.reviews.length != 0) {
         post.reviews.forEach(review => {
 
             const article = document.createElement("article");
@@ -83,9 +106,9 @@ function createPost(post) {
             const comment = document.createElement("p");
 
             comment.className = "my-0";
-            
+
             article.className = "card px-2 py-2 mb-3";
-            if(review.is_positive === 1) {
+            if (review.is_positive === 1) {
                 article.className += " positiva";
             } else {
                 article.className += " negativa";

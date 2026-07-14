@@ -1,5 +1,10 @@
 const express = require("express");
 const cors = require("cors");
+
+const session = require("express-session");
+const passport = require("passport");
+require("./passport-config")(passport);
+
 const app = express();
 
 require("./db/database");
@@ -8,8 +13,23 @@ const postsRouter = require("./routes/posts");
 const usersRouter = require("./routes/users");
 const screenshotsRouter = require("./routes/screenshots");
 
-app.use(cors());
+app.use(cors({
+    origin: "http://localhost:5500",
+    credentials: true
+}));
 app.use(express.json());
+app.use(session({
+    secret: "cod1c3segret!ssim0",
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        sameSite: "lax"
+    }
+}));
+app.use(passport.initialize());
+app.use(passport.session());
+
+//route
 app.use("/posts", postsRouter);
 app.use("/users", usersRouter);
 app.use("/screenshots", screenshotsRouter);

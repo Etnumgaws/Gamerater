@@ -46,8 +46,9 @@
         <!-- Inserire poi action quando ci sara backend-->
 
         <!--Destra-->
-        <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
-            <a class="btn btn-outline-dark" href="login.html">Login</a>
+        <div id="user-buttons"
+            style="min-width: 200px; display: flex; justify-content: flex-end"
+            class="gap-2">
         </div>
     </header>
 
@@ -57,17 +58,19 @@
     </main>
 
     <!--overlay creazione review da rivedere-->
-    <section class="d-flex justify-content-center">
+    <section id="review-overlay" class="overlay hidden">
         <form action="" class="form-control d-flex flex-column gap-4 dark-bg font-chiaro">
-            <div>
-                <input type="radio" name="review" id="positive" value="positive" autocomplete="off" class="btn-check"
+            <div class="d-flex justify-content-between">
+                <div>
+                    <input type="radio" name="review" id="positive" value="positive" autocomplete="off" class="btn-check"
                     required checked>
-                <label for="positive" class="btn btn-outline-success px-3 py-2">Recensione Positiva</label>
+                    <label for="positive" class="btn btn-outline-success px-3 py-2">Recensione Positiva</label>
 
-                <input type="radio" name="review" id="negative" value="negative" autocomplete="off" class="btn-check">
-                <label for="negative" class="btn btn-outline-danger px-3 py-2">Recensione Negativa</label>
+                    <input type="radio" name="review" id="negative" value="negative" autocomplete="off" class="btn-check">
+                    <label for="negative" class="btn btn-outline-danger px-3 py-2">Recensione Negativa</label>
+                </div>
 
-                <span>Questa finestra non sara' visibile ma comparira' quando si preme il bottone + Recensione</span>
+                <button id="close-review-overlay" class="btn btn-outline-light" type="button">✕</button>
             </div>
 
             <div>
@@ -84,6 +87,7 @@
         </script>
     <script src="../js/api.js"></script>
     <script src="../js/post.js"></script>
+    <script src="../js/header.js"></script>
 
     <template id="post-template">
         <header class="mb-2 px-2 pt-2 card post-header">
@@ -92,7 +96,7 @@
                     <h2 class="mb-3 title">Nome Gioco</h2>
                     <div class="d-flex gap-4">
                         <span>by</span>
-                        <a class="link-utente font-chiaro username" href="user-page.html">Utente 34045493</a>
+                        <a class="link-utente font-chiaro username" href="user-page.html"></a>
                     </div>
                 </div>
                 <div class="d-flex gap-4">
@@ -129,8 +133,6 @@
                     <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
                 </div>
             </div>
-
-
             <h3 class="mb-3 ms-3">Tags:</h3>
             <div class="d-flex gap-2 mb-3 ms-3 tag-container">
             </div>
@@ -139,8 +141,8 @@
         <div class="d-flex justify-content-center">
             <footer class="d-flex flex-column gap-3 card tag-card px-3 py-3 review-container" style="width: 90vw;">
                 <div class="d-flex justify-content-between">
-                    <h3 style="display: inline;" class="mb-3">Recensioni</h3>
-                    <button class="btn btn-outline-dark btn-dark-bg font-chiaro">+ Recensione</button>
+                    <h3 id="review-count" style="display: inline;" class="mb-3">Recensioni</h3>
+                    <button id="new-review-btn" class="btn btn-outline-dark btn-dark-bg font-chiaro hidden">+ Recensione</button>
                 </div>
             </footer>
         </div>

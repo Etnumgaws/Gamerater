@@ -1,7 +1,110 @@
 const express = require("express");
+const bcrypt = require("bcrypt");
 const router = express.Router();
+const passport = require("passport");
 
 const db = require("../db/database");
+
+//GET /users/me
+router.get("/me", (req, res) => {
+    if (req.isAuthenticated()) {
+        res.json({
+            logged: true,
+            user: req.user
+        });
+    } else {
+        res.json({
+            logged: false
+        });
+    }
+})
+
+//POST /users/login
+router.post("/login", passport.authenticate("local"), (req, res) => {
+
+    console.log("USER:", req.user);
+    console.log("SESSION:", req.session);
+
+    res.json({
+        message: "Login effettuato",
+        user: req.user
+    });
+});
+
+//POST /users/logout
+router.post("/logout", (req, res) => {
+
+    req.logout((err) => {
+
+        if (err) {
+            return res.status(500).json({
+                error: "Errore logout"
+            });
+        }
+
+
+        res.json({
+            message: "Logout effettuato"
+        });
+
+    });
+
+});
+
+//POST /users/register
+router.post("/register", async (req, res) => {
+
+    const {username, email, password} = req.body;
+
+    //controllo dati
+    if (!username || !email || !password) {
+        return res.status(400).json({
+            error: "Tutti i campi sono obbligatori"
+        });
+    }
+
+    //controllo se dati gia esistono
+    db.get(
+        "SELECT * FROM users WHERE username = ? OR email = ?",
+        [username, email],
+        async (err, user) => {
+
+            if (err) {
+                return res.status(500).json({
+                    error: err.message
+                });
+            }
+
+            if (user) {
+                return res.status(409).json({
+                    error: "Username o email gia esistenti"
+                });
+            }
+
+            const passwordHash = await bcrypt.hash(password, 10);
+
+            //inserimento nuovo utente
+            db.run(
+                `INSERT INTO users
+                (username, email, password_hash)
+                VALUES (?, ?, ?)`,
+                [username, email, passwordHash],
+                function(err) {
+                    if (err) {
+                        return res.status(500).json({
+                            error: err.message
+                        });
+                    }
+
+                    res.status(201).json({
+                        message: "Registrazione completata",
+                        user_id: this.lastID
+                    });
+                }
+            )
+        }
+    )
+});
 
 //GET /users/:id/posts
 router.get("/:id/posts", (req, res) => {

@@ -11,7 +11,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     const posts = await getUserPosts(id);
 
     const pageName = document.getElementById("page-name");
-    pageName.textContent = posts[0].username;
+
+    if (posts.length > 0) {
+        pageName.textContent = posts[0].username;
+    } else {
+        pageName.textContent = "Nessun post";
+    }
 
     const container = document.getElementById("post-container");
 
@@ -28,12 +33,9 @@ function createPost(post) {
         .cloneNode(true);
 
     template.querySelector(".title").textContent = post.title;
-    const userLink = template.querySelector(".username");
-    userLink.textContent = post.username;
-    userLink.href = `pages/user-page.html?id=${post.user_id}`;
 
     const postLink = template.querySelector(".post-link");
-    postLink.href = `pages/post.html?id=${post.id}`;
+    postLink.href = `post.html?id=${post.id}`;
 
     const steamLink = template.querySelector(".steam-link")
     if (post.steam_link){
