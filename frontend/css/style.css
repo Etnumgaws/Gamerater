@@ -51,14 +51,6 @@ a:focus {
     padding: 10px;
 }
 
-.screenshot-track img {
-    object-fit: cover;
-    border-radius: 8px;
-    width: 240px;
-    height: 140px;
-    flex: 0 0 auto;
-}
-
 .negativa {
     background-color: rgb(231, 82, 45);
 }
@@ -86,4 +78,20 @@ a:focus {
 
 .light-bg {
     background-color: rgb(61, 94, 94);
+}
+
+.image-small {
+    object-fit: cover;
+    border-radius: 8px;
+    width: 240px;
+    height: 140px;
+    flex: 0 0 auto;
+}
+
+.image-big {
+    object-fit: cover;
+    border-radius: 8px;
+    width: 480px;
+    height: 280px;
+    flex: 0 0 auto;
 }

@@ -52,200 +52,11 @@
     </header>
     <main class="container my-4">
         <header class="mb-5">
-            <h1>Post di Utente 3404593</h1>
+            <h1 id="page-name" >Post di Utente 3404593</h1>
         </header>
 
         <!-- Esempio di post da creare con il js in futuro-->
-        <section class="post-container d-flex flex-column gap-4 align-items-stretch">
-            <article class="post card shadow-lg rounded-3 p-3">
-                <header class="post-header mb-2 px-2 pt-2 card">
-                    <div class="d-flex gap-4 justify-content-between">
-                        <div class="d-flex align-items-baseline gap-2">
-                            <h2 class="mb-3">Gioco 1</h2>
-                            <div class="d-flex gap-4">
-                                <span>by</span>
-                                <!-- Punta alla pagina dello user (verra generata con fetch) che ha creato il post-->
-                                <a class="link-utente font-chiaro" href="user-page.html">Utente 34045493</a>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-4 align-items-center">
-                            <a class="btn btn-outline-dark" href="post.html">Apri post</a>
-                            <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-                            <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
-                                    style="height: 40px;"></a>
-                            <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
-                                    style="height: 40px;"></a>
-                        </div>
-                    </div> 
-                </header>
-
-                <section>
-                    <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
-                    <h3>Screenshots</h3>
-                    <div class="screenshot-wrapper mb-3">
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&lt;</button>
-                        <div class="screenshot-track">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                        </div>
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
-                    </div>
-
-                    <h3 class="mb-3">Tags:</h3>
-                    <div class="d-flex gap-2 mb-3">
-                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="../index.html?tag=roguelike">Roguelike</a>
-                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="../index.html?tag=strategy">Strategy</a>
-                    </div>
-                </section>
-                <!-- Solo le due piu recenti-->
-                <footer>
-                    <h3 class="mb-3">Recensioni recenti</h3>
-                    <article class="negativa card px-2 py-2 mb-3">
-                        <h4>Utente 58782</h4>
-                        <p class="my-0">Fa schifo</p>
-                    </article>
-                    <article class="positiva card px-2 py-2">
-                        <h4>Utente 34211</h4>
-                        <p class="my-0">Fa schifo ma bello</p>
-                    </article>
-                </footer>
-            </article>
-            <article class="post card shadow-lg rounded-3 p-3">
-                <header class="post-header mb-2 px-2 pt-2 card">
-                    <div class="d-flex gap-4 justify-content-between">
-                        <div class="d-flex align-items-baseline gap-2">
-                            <h2 class="mb-3">Gioco 2</h2>
-                            <div class="d-flex gap-4">
-                                <span>by</span>
-                                <!-- Punta alla pagina dello user (verra generata con fetch) che ha creato il post-->
-                                <a class="link-utente font-chiaro" href="user-page.html">Utente 34045493</a>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-4 align-items-center">
-                            <a class="btn btn-outline-dark" href="post.html">Apri post</a>
-                            <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-                            <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
-                                    style="height: 40px;"></a>
-                            <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
-                                    style="height: 40px;"></a>
-                        </div>
-                    </div> 
-                </header>
-
-                <section>
-                    <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
-                    <h3>Screenshots</h3>
-                    <div class="screenshot-wrapper mb-3">
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&lt;</button>
-                        <div class="screenshot-track">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                        </div>
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
-                    </div>
-
-                    <h3 class="mb-3">Tags:</h3>
-                    <div class="d-flex gap-2 mb-3">
-                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="../index.html?tag=roguelike">Roguelike</a>
-                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="../index.html?tag=strategy">Strategy</a>
-                    </div>
-                </section>
-                <!-- Solo le due piu recenti-->
-                <footer>
-                    <h3 class="mb-3">Recensioni recenti</h3>
-                    <article class="negativa card px-2 py-2 mb-3">
-                        <h4>Utente 58782</h4>
-                        <p class="my-0">Fa schifo</p>
-                    </article>
-                    <article class="positiva card px-2 py-2">
-                        <h4>Utente 34211</h4>
-                        <p class="my-0">Fa schifo ma bello</p>
-                    </article>
-                </footer>
-            </article>
-            <article class="post card shadow-lg rounded-3 p-3">
-                <header class="post-header mb-2 px-2 pt-2 card">
-                    <div class="d-flex gap-4 justify-content-between">
-                        <div class="d-flex align-items-baseline gap-2">
-                            <h2 class="mb-3">Gioco 3</h2>
-                            <div class="d-flex gap-4">
-                                <span>by</span>
-                                <!-- Punta alla pagina dello user (verra generata con fetch) che ha creato il post-->
-                                <a class="link-utente font-chiaro" href="user-page.html">Utente 34045493</a>
-                            </div>
-                        </div>
-                        <div class="d-flex gap-4 align-items-center">
-                            <a class="btn btn-outline-dark" href="post.html">Apri post</a>
-                            <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-                            <a href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"
-                                    style="height: 40px;"></a>
-                            <a href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
-                                    style="height: 40px;"></a>
-                        </div>
-                    </div> 
-                </header>
-
-                <section>
-                    <p class="ps-2">Short description Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit aut aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis maiores delectus similique nisi harum quibusdam culpa nulla.</p>
-                    <h3>Screenshots</h3>
-                    <div class="screenshot-wrapper mb-3">
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&lt;</button>
-                        <div class="screenshot-track">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot1">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                            <img src="https://placehold.co/240x140" alt="gamename-screenshot2">
-                        </div>
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">&gt;</button>
-                    </div>
-
-                    <h3 class="mb-3">Tags:</h3>
-                    <div class="d-flex gap-2 mb-3">
-                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="../index.html?tag=roguelike">Roguelike</a>
-                        <a class="card tag-card shadow-sm text-decoration-none px-2 py-1" href="../index.html?tag=strategy">Strategy</a>
-                    </div>
-                </section>
-                <!-- Solo le due piu recenti-->
-                <footer>
-                    <h3 class="mb-3">Recensioni recenti</h3>
-                    <article class="negativa card px-2 py-2 mb-3">
-                        <h4>Utente 58782</h4>
-                        <p class="my-0">Fa schifo</p>
-                    </article>
-                    <article class="positiva card px-2 py-2">
-                        <h4>Utente 34211</h4>
-                        <p class="my-0">Fa schifo ma bello</p>
-                    </article>
-                </footer>
-            </article>
+        <section id="post-container" class="post-container d-flex flex-column gap-4 align-items-stretch">
         </section>
     </main>
 
@@ -278,6 +89,67 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
         </script>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/user.js"></script>
+
+    <template id="post-template">
+        <article class="post card shadow-lg rounded-3 p-3">
+            <header class="post-header mb-2 px-2 pt-2 card">
+                <div class="d-flex gap-4 justify-content-between">
+                    <div class="d-flex align-items-baseline gap-2">
+                        <h2 class="title mb-3">Nome Gioco</h2>
+                        <div class="d-flex gap-4">
+                            <span>by</span>
+                            <!-- Punta alla pagina dello user (verra generata con fetch) che ha creato il post-->
+                            <a class="username link-utente font-chiaro" href="pages/user-page.html">Utente
+                                34045493</a>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-4 align-items-center">
+                        <a class="post-link btn btn-outline-dark" href="pages/post.html">Apri post</a>
+                        <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
+                        <a class="steam-link" href="https://store.steampowered.com/"><img src="../assets/steam.svg"
+                                alt="steam logo" style="height: 40px" /></a>
+                        <a class="itch-link" href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
+                                style="height: 40px" /></a>
+                    </div>
+                </div>
+            </header>
+
+            <section>
+                <p class="ps-2 short-descr">
+                    Short description Lorem ipsum dolor sit amet consectetur adipisicing
+                    elit. Reprehenderit aut aliquam perferendis harum sit quia dolores
+                    laudantium voluptates deleniti. Velit voluptatibus omnis maiores
+                    delectus similique nisi harum quibusdam culpa nulla.
+                </p>
+                <div class="screenshot-wrapper-div">
+                    <h3 class="display-block">Screenshots</h3>
+                    <div class="screenshot-wrapper mb-3">
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">
+                            &lt;
+                        </button>
+                        <div class="screenshot-track">
+                        </div>
+                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">
+                            &gt;
+                        </button>
+                    </div>
+                </div>
+
+
+                <h3 class="mb-3">Tags:</h3>
+                <div class="d-flex gap-2 mb-3 tag-container">
+                </div>
+
+            </section>
+            <!-- Solo le due piu recenti-->
+            <footer class="review-container">
+                <h3 class="mb-3">Recensioni recenti</h3>
+            </footer>
+        </article>
+    </template>
 </body>
 
 </html>

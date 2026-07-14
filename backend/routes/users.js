@@ -16,6 +16,7 @@ router.get("/:id/posts", (req, res) => {
                 posts.steam_link,
                 posts.itch_link,
                 users.username,
+                users.id AS user_id,
                 (
                     SELECT json_group_array(tags.name)
                     FROM tags

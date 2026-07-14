@@ -4,8 +4,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const container = document.getElementById("post-container");
 
-    console.log(posts);
-
     posts.forEach(post => {
         container.append(createPost(post));
     });
@@ -19,11 +17,12 @@ function createPost(post) {
         .cloneNode(true);
 
     template.querySelector(".title").textContent = post.title;
-    template.querySelector(".username").textContent = post.username;
+    const userLink = template.querySelector(".username");
+    userLink.textContent = post.username;
+    userLink.href = `pages/user-page.html?id=${post.user_id}`;
 
     const postLink = template.querySelector(".post-link");
     postLink.href = `pages/post.html?id=${post.id}`;
-
 
     const steamLink = template.querySelector(".steam-link")
     if (post.steam_link){
@@ -49,6 +48,7 @@ function createPost(post) {
 
             const img = document.createElement("img");
 
+            img.className = "image-small";
             img.src = `http://localhost:3000/screenshots/${screenshot.id}`;
 
             screenshotTrack.appendChild(img);
