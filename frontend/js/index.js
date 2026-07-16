@@ -1,11 +1,18 @@
 document.addEventListener("DOMContentLoaded", async () => {
+    
+    const params = new URLSearchParams(
+        window.location.search
+    );
 
-    const posts = await getPosts();
+
+    const posts = await getPosts(
+        params.toString()
+    );
 
     const container = document.getElementById("post-container");
 
-    posts.forEach(post => {
-        container.append(createPost(post));
+    posts.forEach((post) => {
+        container.append(createPostCard(post));
     });
 
     const overlay = document.getElementById("create-post-overlay");
@@ -13,30 +20,46 @@ document.addEventListener("DOMContentLoaded", async () => {
     const closeOverlay = document.getElementById("close-overlay");
 
     if (newPostBtn && overlay) {
-
         newPostBtn.addEventListener("click", () => {
             overlay.classList.remove("hidden");
         });
-
     }
 
-
     if (closeOverlay && overlay) {
-
         closeOverlay.addEventListener("click", () => {
             overlay.classList.add("hidden");
         });
-
     }
 
+    const createPostForm = document.getElementById("create-post-form");
+
+    createPostForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const formData = new FormData(createPostForm);
+
+        for (const value of formData.entries()) {
+            console.log(value);
+        }
+
+        try {
+            const response = await createPost(formData);
+
+            console.log(response);
+
+            overlay.classList.add("hidden");
+
+            createPostForm.reset();
+        } catch (err) {
+            console.error(err);
+        }
+    });
 });
 
-function createPost(post) {
-
+function createPostCard(post) {
     const template = document
         .getElementById("post-template")
-        .content
-        .cloneNode(true);
+        .content.cloneNode(true);
 
     template.querySelector(".title").textContent = post.title;
 
@@ -47,14 +70,14 @@ function createPost(post) {
     const postLink = template.querySelector(".post-link");
     postLink.href = `pages/post.html?id=${post.id}`;
 
-    const steamLink = template.querySelector(".steam-link")
+    const steamLink = template.querySelector(".steam-link");
     if (post.steam_link) {
         steamLink.href = post.steam_link;
     } else {
         steamLink.remove();
     }
 
-    const itchLink = template.querySelector(".itch-link")
+    const itchLink = template.querySelector(".itch-link");
     if (post.itch_link) {
         itchLink.href = post.itch_link;
     } else {
@@ -67,8 +90,7 @@ function createPost(post) {
     const screenshotTrack = template.querySelector(".screenshot-track");
 
     if (post.screenshots.length != 0) {
-        post.screenshots.forEach(screenshot => {
-
+        post.screenshots.forEach((screenshot) => {
             const img = document.createElement("img");
 
             img.className = "image-small";
@@ -80,11 +102,9 @@ function createPost(post) {
         screenshotWrapper.remove();
     }
 
-
     const tagContainer = template.querySelector(".tag-container");
 
-    post.tags.forEach(tag => {
-
+    post.tags.forEach((tag) => {
         const a = document.createElement("a");
 
         a.href = `index.html?tag=${tag}`;
@@ -98,8 +118,7 @@ function createPost(post) {
     const reviewContainer = template.querySelector(".review-container");
 
     if (post.reviews.length != 0) {
-        post.reviews.forEach(review => {
-
+        post.reviews.forEach((review) => {
             const article = document.createElement("article");
 
             const user = document.createElement("h4");

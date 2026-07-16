@@ -14,8 +14,10 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (posts.length > 0) {
         pageName.textContent = posts[0].username;
+        document.title = `${posts[0].username} - Gamerater`;
     } else {
         pageName.textContent = "Nessun post";
+        document.title `Utente - Gamerater`;
     }
 
     const container = document.getElementById("post-container");

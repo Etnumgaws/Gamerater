@@ -44,9 +44,7 @@
         </div>
 
         <!--Destra-->
-        <div id="user-buttons"
-        style="min-width: 200px; display: flex; justify-content: flex-end"
-        class="gap-2">
+        <div id="user-buttons" style="min-width: 200px; display: flex; justify-content: flex-end" class="gap-2">
         </div>
     </header>
 
@@ -64,31 +62,38 @@
 
     <!--Overlay creazione post-->
     <section id="create-post-overlay" class="overlay hidden">
-        <form action="" class="form-control d-flex flex-column gap-2 dark-bg font-chiaro px-3 py-3">
+        <form id="create-post-form" class="form-control d-flex flex-column gap-2 dark-bg font-chiaro px-3 py-3">
             <div class="d-flex  justify-content-between">
                 <h2>Crea Post</h2>
                 <button id="close-overlay" class="btn btn-outline-light" type="button">✕</button>
             </div>
+
             <fieldset class="d-flex">
-                <textarea type="text" name="nome-post" id="nome-post" placeholder="Nome del gioco" class="form-control"></textarea>
-                <textarea type="text" name="short-desc" id="short-desc" placeholder="Descrizione breve"
+                <textarea type="text" name="title" id="title" placeholder="Nome del gioco"
+                    class="form-control"></textarea>
+                <textarea type="text" name="short_descr" id="short_descr" placeholder="Descrizione breve"
                     class="form-control" rows="2"></textarea>
-                <textarea type="text" name="desc" id="desc" placeholder="Descrizione completa" class="form-control"
-                    rows="5"></textarea>
+                <textarea type="text" name="full_descr" id="full_descr" placeholder="Descrizione completa"
+                    class="form-control" rows="5"></textarea>
             </fieldset>
+
+            <fieldset class="d-flex flex-column gap-2">
+                <input class="form-control" type="url" name="steam_link" placeholder="Steam link (opzionale)">
+                <input class="form-control" type="url" name="itch_link" placeholder="itch.io link (opzionale)">
+            </fieldset>
+
             <fieldset class="d-flex flex-column gap-2">
                 <label for="screenshots">Screenshots</label>
                 <input class="form-control" type="file" name="screenshots" id="screenshots"
                     accept="image/png, image/jpeg" multiple />
             </fieldset>
-            <fieldset class="d-flex flex-column gap-4">
-                <label for="tag">Tag</label>
-                <select class="form-control" name="tag" id="tag">
-                    <option value="">Tag</option>
-                    <option value="roguelike">Roguelike</option>
-                    <option value="strategy">Strategy</option>
-                </select>
+
+            <fieldset class="d-flex flex-column gap-2">
+                <label for="tags">Tag</label>
+                <input class="form-control" type="text" id="tags" name="tags" placeholder="Es. RPG, Open World, Horror">
+                <small>Separa i tag con una virgola.</small>
             </fieldset>
+            
             <button class="btn btn-outline-dark btn-light-bg font-chiaro" type="submit">
                 Invia
             </button>

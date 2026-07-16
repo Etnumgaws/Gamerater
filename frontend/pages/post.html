@@ -27,23 +27,7 @@
 
         <!--Centro-->
         <div class="d-flex justify-content-center flex-grow-1">
-            <form action="" class="d-flex gap-2">
-                <input type="search" name="q" id="searchbar" placeholder="Cerca..." class="form-control flex-grow-1">
-                <!-- Da creare con il js in base ai tag esistenti nel db-->
-                <!-- Chiedere al prof se posso usare Choices.js-->
-                <input list="tag" name="tag" class="form-control w-50" placeholder="Cerca Tag...">
-                <datalist id="tag">
-                    <option value="">Tag</option>
-                    <option value="roguelike">roguelike</option>
-                    <option value="roguelite">roguelite</option>
-                    <option value="strategy">strategy</option>
-                </datalist>
-                <button class="btn btn-outline-dark">
-                    <i class="bi bi-search"></i>
-                </button>
-            </form>
         </div>
-        <!-- Inserire poi action quando ci sara backend-->
 
         <!--Destra-->
         <div id="user-buttons"
@@ -59,7 +43,7 @@
 
     <!--overlay creazione review da rivedere-->
     <section id="review-overlay" class="overlay hidden">
-        <form action="" class="form-control d-flex flex-column gap-4 dark-bg font-chiaro">
+        <form id="review-form" class="form-control d-flex flex-column gap-4 dark-bg font-chiaro">
             <div class="d-flex justify-content-between">
                 <div>
                     <input type="radio" name="review" id="positive" value="positive" autocomplete="off" class="btn-check"

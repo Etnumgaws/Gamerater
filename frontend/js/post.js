@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const post = await getPost(id);
+    document.title = `${post.title} - Gamerater`;
 
     const container = document.getElementById("post-container");
 
@@ -33,6 +34,33 @@ document.addEventListener("DOMContentLoaded", async () => {
     closeButton.addEventListener("click", () => {
         overlay.classList.add("hidden");
     });
+
+    document
+        .getElementById("review-form")
+        .addEventListener("submit", async e => {
+
+            e.preventDefault();
+
+            const params = new URLSearchParams(
+                window.location.search
+            );
+
+            const post_id = params.get("id");
+
+            const is_positive =
+                document.getElementById("positive").checked ? 1 : 0;
+
+            const comment =
+                document.getElementById("commento").value;
+
+            const result = await createReview({
+                post_id,
+                is_positive,
+                comment
+            });
+
+            console.log(result);
+        });
 });
 
 function createPost(post) {

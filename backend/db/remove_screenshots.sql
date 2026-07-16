@@ -1,3 +1,1 @@
-UPDATE posts
-SET created_at = CURRENT_TIMESTAMP
-WHERE id = 3;
+delete from reviews where id > 3;

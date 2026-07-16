@@ -10,14 +10,15 @@ async function getUserPosts(user_id) {
     return await response.json();
 }
 
-async function getPosts() {
-    const response = await fetch(`${API_URL}/posts`);
+async function getPosts(query="") {
 
-    if (!response.ok) {
-        throw new Error("Errore nel caricamento dei post");
-    }
+    const response = await fetch(
+        `http://localhost:3000/posts?${query}`
+    );
+
 
     return await response.json();
+
 }
 
 async function getPost(id) {
@@ -103,6 +104,40 @@ async function getCurrentUser() {
     const response = await fetch(`${API_URL}/users/me`, {
         credentials: "include"
     });
+
+    return await response.json();
+
+}
+
+async function createPost(formData) {
+
+    const response = await fetch(`${API_URL}/posts`, {
+        method: "POST",
+        credentials: "include",
+        body: formData
+    });
+
+    if (!response.ok) {
+        throw new Error("Errore nella creazione del post");
+    }
+
+    return await response.json();
+}
+
+async function createReview(data) {
+
+    const response = await fetch(
+        "http://localhost:3000/reviews",
+        {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        }
+    );
+
 
     return await response.json();
 

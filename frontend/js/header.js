@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     const userButtons = document.getElementById("user-buttons");
 
-    if(!userButtons)
+    if (!userButtons)
         return;
 
 
@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.log(data);
 
 
-    if(data.logged) {
+    if (data.logged) {
 
         userButtons.innerHTML = `
             <a id="new-post-btn" class="btn btn-outline-dark hidden">
@@ -56,10 +56,42 @@ document.addEventListener("DOMContentLoaded", async () => {
     const overlay = document.getElementById("create-post-overlay");
 
     if (newPostBtn && overlay) {
-            newPostBtn.classList.remove("hidden");
-            newPostBtn.addEventListener("click", () => {
+        newPostBtn.classList.remove("hidden");
+        newPostBtn.addEventListener("click", () => {
             overlay.classList.remove("hidden");
         });
     }
 
+
+    document
+        .getElementById("search-form")
+        .addEventListener("submit", e => {
+
+            e.preventDefault();
+
+
+            const q =
+                document.getElementById("searchbar").value;
+
+
+            const tag =
+                document.getElementById("tag-search").value;
+
+
+            const params = new URLSearchParams();
+
+
+            if (q)
+                params.append("q", q);
+
+
+            if (tag)
+                params.append("tag", tag);
+
+
+
+            window.location.href =
+                `index.html?${params.toString()}`;
+
+        });
 });
