@@ -1,6 +1,8 @@
 const express = require("express");
 const router = express.Router();
 
+const admin = require("../middleware/admin");
+
 const db = require("../db/database");
 
 // POST /reviews
@@ -64,6 +66,42 @@ router.post("/", (req,res)=>{
             res.json({
                 message:"Recensione creata",
                 id:this.lastID
+            });
+        }
+    );
+});
+
+//DELETE /reviews/:id
+router.delete("/:id", admin, (req,res)=>{
+
+    const reviewId = req.params.id;
+
+    db.run(
+        `
+        DELETE FROM reviews
+        WHERE id = ?
+        `,
+        [reviewId],
+        function(err){
+
+            if(err){
+
+                return res.status(500).json({
+                    error: err.message
+                });
+
+            }
+
+            if(this.changes === 0){
+
+                return res.status(404).json({
+                    error:"Recensione non trovata"
+                });
+
+            }
+
+            res.json({
+                message:"Recensione eliminata"
             });
         }
     );

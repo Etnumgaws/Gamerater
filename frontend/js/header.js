@@ -63,7 +63,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
 
-    document
+    if (document.getElementById("search-form")) {
+        document
         .getElementById("search-form")
         .addEventListener("submit", e => {
 
@@ -94,4 +95,7 @@ document.addEventListener("DOMContentLoaded", async () => {
                 `index.html?${params.toString()}`;
 
         });
+    }
+
+    
 });

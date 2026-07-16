@@ -26,17 +26,15 @@
 
         <!--Centro-->
         <div class="d-flex justify-content-center flex-grow-1">
-            <form action="" class="d-flex gap-2">
+            <form id="search-form" class="d-flex gap-2">
                 <input type="search" name="q" id="searchbar" placeholder="Cerca..." class="form-control flex-grow-1" />
-                <!-- Da creare con il js in base ai tag esistenti nel db-->
-                <!-- Chiedere al prof se posso usare Choices.js-->
-                <input list="tag" name="tag" class="form-control w-50" placeholder="Cerca Tag..." />
-                <datalist id="tag">
-                    <option value="">Tag</option>
-                    <option value="roguelike">roguelike</option>
-                    <option value="roguelite">roguelite</option>
-                    <option value="strategy">strategy</option>
-                </datalist>
+                <input 
+                    list="tag" 
+                    name="tag" 
+                    id="tag-search"
+                    class="form-control w-50" 
+                    placeholder="Cerca Tag..."
+                >
                 <button class="btn btn-outline-dark">
                     <i class="bi bi-search"></i>
                 </button>
@@ -136,17 +134,10 @@
                 <div class="screenshot-wrapper-div">
                     <h3 class="display-block">Screenshots</h3>
                     <div class="screenshot-wrapper mb-3">
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">
-                            &lt;
-                        </button>
                         <div class="screenshot-track">
                         </div>
-                        <button class="btn btn-outline-dark btn-light-bg font-chiaro">
-                            &gt;
-                        </button>
                     </div>
                 </div>
-
 
                 <h3 class="mb-3">Tags:</h3>
                 <div class="d-flex gap-2 mb-3 tag-container">

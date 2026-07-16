@@ -1,1 +1,3 @@
-delete from reviews where id > 3;
+update users
+set role = 1
+where username = 'Prova';

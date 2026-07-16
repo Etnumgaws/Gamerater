@@ -6,6 +6,8 @@ const upload = multer({
     storage: multer.memoryStorage()
 });
 
+const admin = require("../middleware/admin");
+
 const db = require("../db/database");
 
 // GET /posts
@@ -344,6 +346,7 @@ router.get("/:id", (req, res) => {
         (
             SELECT json_group_array(
                 json_object(
+                    'id', reviews.id,
                     'username', users.username,
                     'is_positive', reviews.is_positive,
                     'comment', reviews.comment
@@ -393,6 +396,42 @@ router.get("/:id", (req, res) => {
 
             res.json(post);
         });
+});
+
+//DELETE /posts/:id
+router.delete("/:id", admin, (req,res)=>{
+
+    const postId = req.params.id;
+
+    db.run(
+        `
+        DELETE FROM posts
+        WHERE id = ?
+        `,
+        [postId],
+        function(err){
+
+            if(err){
+
+                return res.status(500).json({
+                    error: err.message
+                });
+
+            }
+
+            if(this.changes === 0){
+
+                return res.status(404).json({
+                    error:"Post non trovato"
+                });
+
+            }
+
+            res.json({
+                message:"Post eliminato"
+            });
+        }
+    );
 });
 
 module.exports = router;

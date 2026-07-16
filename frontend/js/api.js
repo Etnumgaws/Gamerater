@@ -142,3 +142,29 @@ async function createReview(data) {
     return await response.json();
 
 }
+
+async function deletePost(id) {
+
+    const response = await fetch(
+        `http://localhost:3000/posts/${id}`,
+        {
+            method: "DELETE",
+            credentials: "include"
+        }
+    );
+
+    return await response.json();
+}
+
+async function deleteReview(id) {
+
+    const response = await fetch(
+        `http://localhost:3000/reviews/${id}`,
+        {
+            method: "DELETE",
+            credentials: "include"
+        }
+    );
+
+    return await response.json();
+}
