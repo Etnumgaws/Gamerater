@@ -12,8 +12,6 @@ document
 
             const result = await login(email, password);
 
-            console.log(result);
-
             window.location.href = "../index.html";
 
 

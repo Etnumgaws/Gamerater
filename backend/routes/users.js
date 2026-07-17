@@ -22,9 +22,6 @@ router.get("/me", (req, res) => {
 //POST /users/login
 router.post("/login", passport.authenticate("local"), (req, res) => {
 
-    console.log("USER:", req.user);
-    console.log("SESSION:", req.session);
-
     res.json({
         message: "Login effettuato",
         user: req.user

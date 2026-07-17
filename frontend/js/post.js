@@ -61,8 +61,6 @@ document.addEventListener("DOMContentLoaded", async () => {
                 comment
             });
 
-            console.log(result);
-
             location.reload();
 
         });
@@ -94,8 +92,6 @@ function createPost(post, currentUser) {
             .addEventListener("click", async()=>{
 
                 const result = await deletePost(post.id);
-
-                console.log(result);
 
                 window.location.href = "../index.html";
 

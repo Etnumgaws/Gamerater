@@ -17,10 +17,7 @@ document
                 password
             );
 
-            console.log(response);
-
             window.location.href = "login.html";
-
 
         } catch(error) {
 

@@ -4,7 +4,6 @@ document.addEventListener("DOMContentLoaded", async () => {
         window.location.search
     );
 
-
     const posts = await getPosts(
         params.toString()
     );
@@ -38,14 +37,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         const formData = new FormData(createPostForm);
 
-        for (const value of formData.entries()) {
-            console.log(value);
-        }
-
         try {
             const response = await createPost(formData);
-
-            console.log(response);
 
             overlay.classList.add("hidden");
 

@@ -18,6 +18,7 @@ router.get("/", (req, res) => {
     let conditions = [];
     let params = [];
 
+    //crea una where dinamica in base alla query di ricerca
     if(q) {
 
         conditions.push(`
@@ -199,6 +200,7 @@ router.post("/", upload.array("screenshots"),
 
                 const postId = this.lastID;
 
+                //inserimento screenshot
                 if (req.files && req.files.length > 0) {
 
 
@@ -238,6 +240,7 @@ router.post("/", upload.array("screenshots"),
 
                 }
 
+                //inserimento tags
                 if (tags) {
 
                     const tagList = tags
@@ -327,6 +330,7 @@ router.post("/", upload.array("screenshots"),
 router.get("/:id", (req, res) => {
     const postId = req.params.id;
 
+    //select con subquery per ottenere review, tag e screenshot
     query =
         `
         SELECT

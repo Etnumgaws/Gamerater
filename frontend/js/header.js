@@ -1,8 +1,4 @@
-console.log("header.js caricato");
-
 document.addEventListener("DOMContentLoaded", async () => {
-
-    console.log("DOM pronto");
 
     const userButtons = document.getElementById("user-buttons");
 
@@ -11,8 +7,6 @@ document.addEventListener("DOMContentLoaded", async () => {
 
 
     const data = await getCurrentUser();
-    console.log(data);
-
 
     if (data.logged) {
 
