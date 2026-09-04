@@ -1,111 +1,134 @@
+"use strict";
+
 const express = require("express");
 const router = express.Router();
 
 const admin = require("../middleware/admin");
+const reviewsDAO = require("../dao/reviewsDAO");
 
-const db = require("../db/database");
+function isValidId(value) {
+    return /^\d+$/.test(value) && Number(value) > 0;
+}
 
 // POST /reviews
-router.post("/", (req,res)=>{
-
-    if(!req.isAuthenticated()) {
-
+router.post("/", (req, res) => {
+    if (!req.isAuthenticated()) {
         return res.status(401).json({
-            error:"Devi effettuare il login"
+            error: "Devi effettuare il login"
         });
-
     }
 
-    const {
-        post_id,
-        is_positive,
-        comment
-    } = req.body;
+    let { post_id, is_positive, comment } = req.body;
 
-    if(!post_id || !comment) {
-
+    if (typeof post_id !== "string" && typeof post_id !== "number") {
         return res.status(400).json({
-            error:"Dati mancanti"
+            error: "ID del post non valido"
         });
-
     }
 
-    db.run(
-        `
-        INSERT INTO reviews
-        (
-            post_id,
-            user_id,
-            is_positive,
-            comment
-        )
-        VALUES (?, ?, ?, ?)
-        `,
-        [
+    post_id = String(post_id);
+
+    if (!isValidId(post_id)) {
+        return res.status(400).json({
+            error: "ID del post non valido"
+        });
+    }
+
+    if (is_positive !== 0 && is_positive !== 1 && is_positive !== "0" && is_positive !== "1") {
+        return res.status(400).json({
+            error: "Valore della recensione non valido"
+        });
+    }
+
+    is_positive = Number(is_positive);
+
+    if (typeof comment !== "string") {
+        return res.status(400).json({
+            error: "Commento non valido"
+        });
+    }
+
+    comment = comment.trim();
+
+    if (comment.length === 0) {
+        return res.status(400).json({
+            error: "Il commento non può essere vuoto"
+        });
+    }
+
+    if (comment.length > 1000) {
+        return res.status(400).json({
+            error: "Il commento può contenere al massimo 1000 caratteri"
+        });
+    }
+
+    reviewsDAO.getPostById(post_id, (err, post) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
+            });
+        }
+
+        if (!post) {
+            return res.status(404).json({
+                error: "Post non trovato"
+            });
+        }
+
+        reviewsDAO.createReview(
             post_id,
             req.user.id,
             is_positive,
-            comment
-        ],
-        function(err){
+            comment,
+            (err, reviewId) => {
+                if (err) {
+                    if (err.message.includes("UNIQUE")) {
+                        return res.status(400).json({
+                            error: "Hai già recensito questo gioco"
+                        });
+                    }
 
-            if(err){
-
-                if(err.message.includes("UNIQUE")){
-
-                    return res.status(400).json({
-                        error:"Hai già recensito questo gioco"
+                    return res.status(500).json({
+                        error: err.message
                     });
-
                 }
-                return res.status(500).json({
-                    error:err.message
+
+                res.json({
+                    message: "Recensione creata",
+                    id: reviewId
                 });
             }
-
-            res.json({
-                message:"Recensione creata",
-                id:this.lastID
-            });
-        }
-    );
+        );
+    });
 });
 
-//DELETE /reviews/:id
-router.delete("/:id", admin, (req,res)=>{
-
+// DELETE /reviews/:id
+router.delete("/:id", admin, (req, res) => {
     const reviewId = req.params.id;
 
-    db.run(
-        `
-        DELETE FROM reviews
-        WHERE id = ?
-        `,
-        [reviewId],
-        function(err){
+    if (!isValidId(reviewId)) {
+        return res.status(400).json({
+            error: "ID della recensione non valido"
+        });
+    }
 
-            if(err){
-
-                return res.status(500).json({
-                    error: err.message
-                });
-
-            }
-
-            if(this.changes === 0){
-
-                return res.status(404).json({
-                    error:"Recensione non trovata"
-                });
-
-            }
-
-            res.json({
-                message:"Recensione eliminata"
+    reviewsDAO.deleteReview(reviewId, (err, changes) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
             });
         }
-    );
-});
 
+        if (changes === 0) {
+            return res.status(404).json({
+                error: "Recensione non trovata"
+            });
+        }
+
+        res.json({
+            message: "Recensione eliminata"
+        });
+    });
+});
 
 module.exports = router;

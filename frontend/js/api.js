@@ -1,3 +1,5 @@
+"use strict";
+
 const API_URL = "http://localhost:3000";
 
 async function getUserPosts(user_id) {
@@ -10,15 +12,10 @@ async function getUserPosts(user_id) {
     return await response.json();
 }
 
-async function getPosts(query="") {
-
-    const response = await fetch(
-        `http://localhost:3000/posts?${query}`
-    );
-
+async function getPosts(query = "") {
+    const response = await fetch(`${API_URL}/posts?${query}`);
 
     return await response.json();
-
 }
 
 async function getPost(id) {
@@ -32,19 +29,15 @@ async function getPost(id) {
 }
 
 async function logout() {
-
     const response = await fetch(`${API_URL}/users/logout`, {
         method: "POST",
         credentials: "include"
     });
 
-
     return await response.json();
-
 }
 
 async function register(username, email, password) {
-
     const response = await fetch(`${API_URL}/users/register`, {
         method: "POST",
         headers: {
@@ -57,75 +50,63 @@ async function register(username, email, password) {
         })
     });
 
-
     const data = await response.json();
-
 
     if (!response.ok) {
         throw new Error(data.error);
     }
 
-
     return data;
 }
 
 async function login(email, password) {
-
     const response = await fetch(`${API_URL}/users/login`, {
-
         method: "POST",
-
         headers: {
             "Content-Type": "application/json"
         },
-
         credentials: "include",
-
         body: JSON.stringify({
             email,
             password
         })
     });
 
-
     const data = await response.json();
 
-
-    if(!response.ok) {
+    if (!response.ok) {
         throw new Error(data.error);
     }
-
 
     return data;
 }
 
 async function getCurrentUser() {
-
     const response = await fetch(`${API_URL}/users/me`, {
         credentials: "include"
     });
 
     return await response.json();
-
 }
 
 async function createPost(formData) {
-
     const response = await fetch(`${API_URL}/posts`, {
         method: "POST",
         credentials: "include",
         body: formData
     });
 
+    const data = await response.json();
+
     if (!response.ok) {
-        throw new Error("Errore nella creazione del post");
+        alert(data.error);
+        return null;
     }
 
-    return await response.json();
+    return data;
 }
 
 async function createReview(data) {
-
     const response = await fetch(
         "http://localhost:3000/reviews",
         {
@@ -138,13 +119,17 @@ async function createReview(data) {
         }
     );
 
+    const result = await response.json();
 
-    return await response.json();
+    if (!response.ok) {
+        alert(result.error);
+        return null;
+    }
 
+    return result;
 }
 
 async function deletePost(id) {
-
     const response = await fetch(
         `http://localhost:3000/posts/${id}`,
         {
@@ -157,7 +142,6 @@ async function deletePost(id) {
 }
 
 async function deleteReview(id) {
-
     const response = await fetch(
         `http://localhost:3000/reviews/${id}`,
         {

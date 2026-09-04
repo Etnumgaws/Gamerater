@@ -1,3 +1,5 @@
+"use strict";
+
 document.addEventListener("DOMContentLoaded", async () => {
 
     const userButtons = document.getElementById("user-buttons");

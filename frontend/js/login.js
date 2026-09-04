@@ -1,24 +1,24 @@
+"use strict";
+
 document
-    .getElementById("login-form")
-    .addEventListener("submit", async (event) => {
+  .getElementById("login-form")
+  .addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-        event.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
 
-        const email = document.getElementById("email").value;
-        const password = document.getElementById("password").value;
+    if (email.length === 0 || password.length === 0) {
+      alert("Tutti i campi sono obbligatori");
+      return;
+    }
 
+    try {
+      await login(email, password);
 
-        try {
-
-            const result = await login(email, password);
-
-            window.location.href = "../index.html";
-
-
-        } catch(error) {
-
-            console.log(error.message);
-
-        }
-
-    });
+      alert("Login effettuato con successo");
+      window.location.href = "../index.html";
+    } catch (error) {
+      alert(error.message);
+    }
+  });

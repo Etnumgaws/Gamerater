@@ -3,6 +3,10 @@ body {
     color:rgb(255, 244, 230);
 }
 
+.logos {
+    min-width: 200px
+}
+
 a:focus {
     outline: none;
 }
@@ -35,6 +39,14 @@ a:focus {
 
 .link-utente:hover {
     text-decoration: underline;
+}
+
+.post-review-footer {
+    width: 90vw;
+}
+
+.review-count {
+    display: inline;
 }
 
 .screenshot-wrapper {
@@ -96,6 +108,33 @@ a:focus {
     flex: 0 0 auto;
 }
 
+.steam-link img, .itch-link img{
+    height: 40px;
+}
+
+.user-buttons {
+    min-width: 200px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.login-signup-main {
+    height: 80vh;
+}
+
+.login-form {
+    width: 20vw;
+    height: 35vh;
+}
+
+.signup-form {
+    width: 20vw;
+    height: 40vh;
+}
+
+.signup-button {
+    width: 100%;
+}
 
 .overlay {
     position: fixed;

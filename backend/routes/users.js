@@ -1,175 +1,187 @@
+"use strict";
+
 const express = require("express");
 const bcrypt = require("bcrypt");
 const router = express.Router();
 const passport = require("passport");
 
-const db = require("../db/database");
+const usersDAO = require("../dao/usersDAO");
 
-//GET /users/me
+function isValidId(value) {
+    return /^\d+$/.test(value) && Number(value) > 0;
+}
+
+function isValidEmail(value) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}
+
+// GET /users/me
 router.get("/me", (req, res) => {
     if (req.isAuthenticated()) {
-        res.json({
+        return res.json({
             logged: true,
             user: req.user
         });
-    } else {
-        res.json({
-            logged: false
-        });
     }
-})
-
-//POST /users/login
-router.post("/login", passport.authenticate("local"), (req, res) => {
 
     res.json({
-        message: "Login effettuato",
-        user: req.user
+        logged: false
     });
 });
 
-//POST /users/logout
+// POST /users/login
+router.post("/login", (req, res, next) => {
+    passport.authenticate("local", (err, user, info) => {
+        if (err) {
+            return next(err);
+        }
+
+        if (!user) {
+            return res.status(401).json({
+                error: info.message || "Credenziali non valide"
+            });
+        }
+
+        req.logIn(user, err => {
+            if (err) {
+                return next(err);
+            }
+
+            res.json({
+                message: "Login effettuato",
+                user: req.user
+            });
+        });
+    })(req, res, next);
+});
+
+// POST /users/logout
 router.post("/logout", (req, res) => {
-
-    req.logout((err) => {
-
+    req.logout(err => {
         if (err) {
             return res.status(500).json({
                 error: "Errore logout"
             });
         }
 
-
         res.json({
             message: "Logout effettuato"
         });
-
     });
-
 });
 
-//POST /users/register
+// POST /users/register
 router.post("/register", async (req, res) => {
+    let { username, email, password } = req.body;
 
-    const {username, email, password} = req.body;
+    if (typeof username !== "string" || typeof email !== "string" || typeof password !== "string") {
+        return res.status(400).json({
+            error: "Dati non validi"
+        });
+    }
 
-    //controllo dati
-    if (!username || !email || !password) {
+    username = username.trim();
+    email = email.trim();
+
+    if (username.length === 0 || email.length === 0 || password.length === 0) {
         return res.status(400).json({
             error: "Tutti i campi sono obbligatori"
         });
     }
 
-    //controllo se dati gia esistono
-    db.get(
-        "SELECT * FROM users WHERE username = ? OR email = ?",
-        [username, email],
-        async (err, user) => {
+    if (username.length < 3 || username.length > 30) {
+        return res.status(400).json({
+            error: "Lo username deve contenere tra 3 e 30 caratteri"
+        });
+    }
 
+    if (!isValidEmail(email)) {
+        return res.status(400).json({
+            error: "Email non valida"
+        });
+    }
+
+    if (password.length < 8) {
+        return res.status(400).json({
+            error: "La password deve contenere almeno 8 caratteri"
+        });
+    }
+
+    usersDAO.getUserByUsernameOrEmail(username, email, async (err, user) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
+            });
+        }
+
+        if (user) {
+            return res.status(409).json({
+                error: "Username o email gia esistenti"
+            });
+        }
+
+        try {
+            const passwordHash = await bcrypt.hash(password, 10);
+
+            usersDAO.createUser(username, email, passwordHash, (err, userId) => {
+                if (err) {
+                    return res.status(500).json({
+                        error: err.message
+                    });
+                }
+
+                res.status(201).json({
+                    message: "Registrazione completata",
+                    user_id: userId
+                });
+            });
+        } catch (err) {
+            res.status(500).json({
+                error: "Errore nella registrazione"
+            });
+        }
+    });
+});
+
+// GET /users/:id/posts
+router.get("/:id/posts", (req, res) => {
+    const userId = req.params.id;
+
+    if (!isValidId(userId)) {
+        return res.status(400).json({
+            error: "ID utente non valido"
+        });
+    }
+
+    usersDAO.getUserById(userId, (err, user) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
+            });
+        }
+
+        if (!user) {
+            return res.status(404).json({
+                error: "Utente non trovato"
+            });
+        }
+
+        usersDAO.getUserPosts(userId, (err, rows) => {
             if (err) {
                 return res.status(500).json({
                     error: err.message
                 });
             }
 
-            if (user) {
-                return res.status(409).json({
-                    error: "Username o email gia esistenti"
-                });
-            }
+            rows.forEach(post => {
+                post.tags = JSON.parse(post.tags || "[]");
+                post.reviews = JSON.parse(post.reviews || "[]");
+                post.screenshots = JSON.parse(post.screenshots || "[]");
+            });
 
-            const passwordHash = await bcrypt.hash(password, 10);
-
-            //inserimento nuovo utente
-            db.run(
-                `INSERT INTO users
-                (username, email, password_hash)
-                VALUES (?, ?, ?)`,
-                [username, email, passwordHash],
-                function(err) {
-                    if (err) {
-                        return res.status(500).json({
-                            error: err.message
-                        });
-                    }
-
-                    res.status(201).json({
-                        message: "Registrazione completata",
-                        user_id: this.lastID
-                    });
-                }
-            )
-        }
-    )
-});
-
-//GET /users/:id/posts
-router.get("/:id/posts", (req, res) => {
-  const userId = req.params.id;
-
-  const query = 
-        `
-            SELECT
-                posts.id,
-                posts.title,
-                posts.short_descr,
-                posts.steam_link,
-                posts.itch_link,
-                users.username,
-                users.id AS user_id,
-                (
-                    SELECT json_group_array(tags.name)
-                    FROM tags
-                    JOIN post_tags ON tags.id = post_tags.tag_id
-                    WHERE post_tags.post_id = posts.id
-                ) AS tags,
-                (
-                    SELECT json_group_array(
-                        json_object(
-                            'username', users.username,
-                            'is_positive', reviews.is_positive,
-                            'comment', reviews.comment
-                        )
-                    )
-                    FROM reviews
-                    JOIN users ON reviews.user_id = users.id
-                    WHERE reviews.post_id = posts.id
-                    ORDER BY created_at desc
-                ) AS reviews,
-                (
-                    SELECT json_group_array(
-                        json_object(
-                            'id', screenshots.id,
-                            'mime_type', screenshots.mime_type
-                        )
-                    )
-                    FROM screenshots
-                    WHERE screenshots.post_id = posts.id
-                ) AS screenshots
-
-            FROM posts
-            JOIN users ON posts.user_id = users.id
-            WHERE posts.user_id = ?
-            ORDER BY created_at desc
-        `;
-
-        db.all(query, [userId], 
-            (err, rows) => {
-                if (err) {
-                    res.status(500).json({
-                        error: err.message
-                    });
-                    return;
-                }
-                
-                rows.forEach(post => {
-                    post.tags = JSON.parse(post.tags);
-                    post.reviews = JSON.parse(post.reviews);
-                    post.screenshots = JSON.parse(post.screenshots);
-                });
-
-                res.json(rows);
+            res.json(rows);
         });
+    });
 });
 
 module.exports = router;

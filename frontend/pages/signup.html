@@ -15,7 +15,7 @@
     <header class="d-flex align-items-center p-3 nav">
 
         <!--Sinistra-->
-        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+        <div class="d-flex align-items-center gap-2 logos">
             <a href="../index.html">
                 <img src="../assets/logo.svg" alt="app logo">
             </a>
@@ -30,13 +30,13 @@
         <!-- Inserire poi action quando ci sara backend-->
 
         <!--Destra-->
-        <div style="min-width: 200px; display: flex; justify-content: flex-end;" class="gap-2">
+        <div class="gap-2 user-buttons">
         </div>
     </header>
 
-    <main class="d-flex justify-content-center align-items-center" style="height: 80vh;">
+    <main class="d-flex justify-content-center align-items-center login-signup-main">
     <!--Fare validation password lunghezza e caratteri speciali etc..-->
-    <form id="registration-form" class="d-flex flex-column gap-2 card px-3 py-2 dark-bg font-chiaro justify-content-between" style="width: 20vw; height: 40vh;">
+    <form id="registration-form" class="d-flex flex-column gap-2 card px-3 py-2 dark-bg font-chiaro justify-content-between signup-form">
         <div class="d-flex flex-column gap-3">
             <div class="d-flex flex-column gap-2">
                 <label for="username">Username</label>
@@ -52,7 +52,7 @@
             </div>
         </div>
         <div class="d-flex flex-column align-items-center">
-            <button class="btn btn-outline-dark mt-4 mb-2 light-bg font-chiaro" style="width: 100%;" type="submit">Sign up</button>
+            <button class="btn btn-outline-dark mt-4 mb-2 light-bg font-chiaro signup-button" type="submit">Sign up</button>
             <a href="login.html">Login?</a>
         </div>
     </form>

@@ -1,0 +1,21 @@
+1) Installare dipendenze di node:
+    "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "multer": "^2.2.0",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "sqlite3": "^6.0.1"
+  }
+
+2) Installare estensione live server di visual studio code
+3) Cambiare host di live server a localhost
+4) Avviare backend -> node app.js dalla cartella backend
+5) Avviare il frontend con il tasto go live di live server dalla pagina index.html
+
+credenziali utente di prova (admin)
+
+prova@prova.it
+Terremoto

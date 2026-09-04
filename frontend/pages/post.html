@@ -16,7 +16,7 @@
     <header class="d-flex align-items-center p-3 nav">
 
         <!--Sinistra-->
-        <div class="d-flex align-items-center gap-2" style="min-width: 200px;">
+        <div class="d-flex align-items-center gap-2 logos">
             <a href="../index.html">
                 <img src="../assets/logo.svg" alt="app logo">
             </a>
@@ -30,9 +30,7 @@
         </div>
 
         <!--Destra-->
-        <div id="user-buttons"
-            style="min-width: 200px; display: flex; justify-content: flex-end"
-            class="gap-2">
+        <div id="user-buttons" class="user-buttons gap-2">
         </div>
     </header>
 
@@ -83,16 +81,11 @@
                     </div>
                 </div>
                 <div class="d-flex gap-4">
-                    <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
-                    <a class="steam-link" href="https://store.steampowered.com/"><img src="../assets/steam.svg"
-                            alt="steam logo" style="height: 40px;"></a>
-                    <a class="itch-link" href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"
-                            style="height: 40px;"></a>
+                    <a class="steam-link" href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"></a>
+                    <a class="itch-link" href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"></a>
                     <div id="admin-buttons"></div>
                 </div>
             </div>
-
-            <!-- Punta alla pagina dello user che ha creato il post-->
         </header>
 
         <section>
@@ -119,9 +112,9 @@
             </div>
         </section>
         <div class="d-flex justify-content-center">
-            <footer class="d-flex flex-column gap-3 card tag-card px-3 py-3 review-container" style="width: 90vw;">
+            <footer class="d-flex flex-column gap-3 card tag-card px-3 py-3 review-container post-review-footer">
                 <div class="d-flex justify-content-between">
-                    <h3 id="review-count" style="display: inline;" class="mb-3">Recensioni</h3>
+                    <h3 id="review-count" class="review-count" class="mb-3">Recensioni</h3>
                     <button id="new-review-btn" class="btn btn-outline-dark btn-dark-bg font-chiaro hidden">+ Recensione</button>
                 </div>
             </footer>

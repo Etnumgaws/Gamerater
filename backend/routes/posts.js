@@ -1,25 +1,42 @@
+"use strict";
+
 const express = require("express");
 const router = express.Router();
 
 const multer = require("multer");
-const upload = multer({
-    storage: multer.memoryStorage()
-});
+const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 5 * 1024 * 1024 }, fileFilter: (req, file, cb) => { const allowedTypes = ["image/jpeg", "image/png", "image/webp"]; if (!allowedTypes.includes(file.mimetype)) { return cb(new Error("Sono consentite solo immagini JPG, PNG o WebP.")); } cb(null, true); } });
 
 const admin = require("../middleware/admin");
+const postsDAO = require("../dao/postsDAO");
 
-const db = require("../db/database");
+function isValidUrl(value) {
+    try {
+        const url = new URL(value);
+        return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+        return false;
+    }
+}
+
+function isValidId(value) {
+    return /^\d+$/.test(value) && Number(value) > 0;
+}
 
 // GET /posts
 router.get("/", (req, res) => {
-
     const { q, tag } = req.query;
 
     let conditions = [];
     let params = [];
 
-    //crea una where dinamica in base alla query di ricerca
-    if(q) {
+    if (q !== undefined) {
+        if (typeof q !== "string" || q.length > 100) {
+            return res.status(400).json({
+                error: "Query di ricerca non valida."
+            });
+        }
+
+        const keyword = `%${q.trim()}%`;
 
         conditions.push(`
             (
@@ -29,413 +46,272 @@ router.get("/", (req, res) => {
             )
         `);
 
-
-        const keyword = `%${q}%`;
-
-        params.push(
-            keyword,
-            keyword,
-            keyword
-        );
-
+        params.push(keyword, keyword, keyword);
     }
 
-    if(tag) {
+    if (tag !== undefined) {
+        if (typeof tag !== "string" || tag.trim().length === 0 || tag.length > 30) {
+            return res.status(400).json({
+                error: "Tag non valido."
+            });
+        }
 
         conditions.push(`
             EXISTS (
-
                 SELECT *
                 FROM post_tags
-                JOIN tags
-                    ON tags.id = post_tags.tag_id
-
-                WHERE 
-                    post_tags.post_id = posts.id
-                    AND tags.name = ?
-
+                JOIN tags ON tags.id = post_tags.tag_id
+                WHERE post_tags.post_id = posts.id
+                AND tags.name = ?
             )
         `);
 
-
-        params.push(tag);
-
+        params.push(tag.trim());
     }
 
-    let where = "";
-
-    if (conditions.length > 0) {
-        where = "WHERE " + conditions.join(" AND ");
-    }
-
-    const query =
-        `
-            SELECT
-                posts.id,
-                posts.title,
-                posts.short_descr,
-                posts.steam_link,
-                posts.itch_link,
-                users.username,
-                users.id AS user_id,
-                (
-                    SELECT json_group_array(tags.name)
-                    FROM tags
-                    JOIN post_tags ON tags.id = post_tags.tag_id
-                    WHERE post_tags.post_id = posts.id
-                ) AS tags,
-                (
-                SELECT json_group_array(
-                    json_object(
-                        'username', username,
-                        'is_positive', is_positive,
-                        'comment', comment
-                    )
-                )
-                FROM (
-                    SELECT 
-                        users.username,
-                        reviews.is_positive,
-                        reviews.comment
-                    FROM reviews
-                    JOIN users 
-                        ON reviews.user_id = users.id
-                    WHERE reviews.post_id = posts.id
-                    ORDER BY reviews.created_at DESC
-                    LIMIT 2
-                )
-            ) AS reviews,
-                (
-                    SELECT json_group_array(
-                        json_object(
-                            'id', screenshots.id,
-                            'mime_type', screenshots.mime_type
-                        )
-                    )
-                    FROM screenshots
-                    WHERE screenshots.post_id = posts.id
-                ) AS screenshots
-
-            FROM posts
-            JOIN users ON posts.user_id = users.id
-            ${where}
-            ORDER BY created_at DESC
-        `;
-
-    db.all(
-        query,
-        params,
-        (err, rows) => {
-            if (err) {
-                res.status(500).json({
-                    error: err.message
-                });
-                return;
-            }
-
-            rows.forEach(post => {
-                post.tags = JSON.parse(post.tags || "[]");
-                post.reviews = JSON.parse(post.reviews || "[]");
-                post.screenshots = JSON.parse(post.screenshots || "[]");
+    postsDAO.getPosts(conditions, params, (err, rows) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
             });
-
-            res.json(rows);
         }
-    );
+
+        rows.forEach(post => {
+            post.tags = JSON.parse(post.tags || "[]");
+            post.reviews = JSON.parse(post.reviews || "[]");
+            post.screenshots = JSON.parse(post.screenshots || "[]");
+        });
+
+        res.json(rows);
+    });
 });
 
-//POST /posts
-router.post("/", upload.array("screenshots"),
-    //controllo autenticazione
-    (req, res) => {
+// POST /posts
+router.post("/", (req, res) => {
+    upload.array("screenshots")(req, res, err => {
+        if (err) {
+            return res.status(400).json({
+                error: err.message
+            });
+        }
+
         if (!req.isAuthenticated()) {
             return res.status(401).json({
                 error: "Devi effettuare il login."
             });
         }
 
-        //recupero dati
-        const { title, short_descr, full_descr, steam_link, itch_link, tags } = req.body;
+        let { title, short_descr, full_descr, steam_link, itch_link, tags } = req.body;
 
-        if (!title || !short_descr || !full_descr) {
+        if (typeof title !== "string" || typeof short_descr !== "string" || typeof full_descr !== "string") {
+            return res.status(400).json({
+                error: "Dati del post non validi."
+            });
+        }
+
+        title = title.trim();
+        short_descr = short_descr.trim();
+        full_descr = full_descr.trim();
+
+        if (title.length === 0 || short_descr.length === 0 || full_descr.length === 0) {
             return res.status(400).json({
                 error: "Compila tutti i campi obbligatori."
             });
         }
 
-        if (!tags) {
+        if (title.length < 3 || title.length > 100) {
+            return res.status(400).json({
+                error: "Il titolo deve contenere tra 3 e 100 caratteri."
+            });
+        }
+
+        if (short_descr.length < 10 || short_descr.length > 300) {
+            return res.status(400).json({
+                error: "La descrizione breve deve contenere tra 10 e 300 caratteri."
+            });
+        }
+
+        if (full_descr.length < 10 || full_descr.length > 5000) {
+            return res.status(400).json({
+                error: "La descrizione deve contenere tra 10 e 5000 caratteri."
+            });
+        }
+
+        if (steam_link !== undefined && steam_link !== "") {
+            if (typeof steam_link !== "string" || !isValidUrl(steam_link.trim())) {
+                return res.status(400).json({
+                    error: "Link Steam non valido."
+                });
+            }
+
+            steam_link = steam_link.trim();
+        }
+
+        if (itch_link !== undefined && itch_link !== "") {
+            if (typeof itch_link !== "string" || !isValidUrl(itch_link.trim())) {
+                return res.status(400).json({
+                    error: "Link itch.io non valido."
+                });
+            }
+
+            itch_link = itch_link.trim();
+        }
+
+        if (typeof tags !== "string" || tags.trim().length === 0) {
             return res.status(400).json({
                 error: "Inserisci almeno un tag."
             });
         }
 
-        db.run(
-            `
-            INSERT INTO posts
-            (
-                user_id,
-                title,
-                short_descr,
-                full_descr,
-                steam_link,
-                itch_link
-            )
-            VALUES
-            (?, ?, ?, ?, ?, ?)
-            `,
-            [
-                req.user.id,
-                title,
-                short_descr,
-                full_descr,
-                steam_link || null,
-                itch_link || null
-            ],
-            function (err) {
+        const tagList = [...new Set(
+            tags
+                .split(",")
+                .map(tag => tag.trim())
+                .filter(tag => tag.length > 0)
+        )];
+
+        if (tagList.length === 0) {
+            return res.status(400).json({
+                error: "Inserisci almeno un tag valido."
+            });
+        }
+
+        if (tagList.length > 10) {
+            return res.status(400).json({
+                error: "Puoi inserire al massimo 10 tag."
+            });
+        }
+
+        for (const tag of tagList) {
+            if (tag.length > 30) {
+                return res.status(400).json({
+                    error: "Ogni tag può contenere al massimo 30 caratteri."
+                });
+            }
+        }
+
+        postsDAO.createPost(
+            req.user.id,
+            title,
+            short_descr,
+            full_descr,
+            steam_link || null,
+            itch_link || null,
+            (err, postId) => {
                 if (err) {
                     return res.status(500).json({
                         error: err.message
                     });
                 }
 
-                const postId = this.lastID;
-
-                //inserimento screenshot
                 if (req.files && req.files.length > 0) {
-
-
                     req.files.forEach(file => {
+                        postsDAO.addScreenshot(
+                            postId,
+                            file.buffer,
+                            file.mimetype,
+                            err => {
+                                if (err) {
+                                    console.error("Errore screenshot:", err.message);
+                                }
+                            }
+                        );
+                    });
+                }
 
+                tagList.forEach(tag => {
+                    postsDAO.addTag(tag, err => {
+                        if (err) {
+                            console.error("Errore inserimento tag:", err.message);
+                            return;
+                        }
 
-                        db.run(
-                            `
-                            INSERT INTO screenshots
-                            (
-                                post_id,
-                                image,
-                                mime_type
-                            )
-                            VALUES (?, ?, ?)
-                            `,
-                            [
+                        postsDAO.getTagId(tag, (err, row) => {
+                            if (err) {
+                                console.error("Errore recupero tag:", err.message);
+                                return;
+                            }
+
+                            postsDAO.addPostTag(
                                 postId,
-                                file.buffer,
-                                file.mimetype
-                            ],
-                            err => {
-
-                                if (err) {
-                                    console.error(
-                                        "Errore screenshot:",
-                                        err.message
-                                    );
-                                }
-
-                            }
-                        );
-
-
-                    });
-
-
-                }
-
-                //inserimento tags
-                if (tags) {
-
-                    const tagList = tags
-                        .split(",")
-                        .map(tag => tag.trim())
-                        .filter(tag => tag.length > 0);
-
-                    tagList.forEach(tag => {
-
-                        db.run(
-                            `
-                            INSERT OR IGNORE INTO tags(name)
-                            VALUES(?)
-                            `,
-                            [tag],
-                            err => {
-                                if (err) {
-                                    console.error(
-                                        "Errore inserimento tag:",
-                                        err.message
-                                    );
-                                    return;
-                                }
-
-                                db.get(
-                                    `
-                                    SELECT id
-                                    FROM tags
-                                    WHERE name = ?
-                                    `,
-                                    [tag],
-                                    (err, row) => {
-
-
-                                        if (err) {
-
-                                            console.error(
-                                                "Errore recupero tag:",
-                                                err.message
-                                            );
-
-                                            return;
-
-                                        }
-
-                                        db.run(
-                                            `
-                                            INSERT INTO post_tags
-                                            (
-                                                post_id,
-                                                tag_id
-                                            )
-                                            VALUES (?, ?)
-                                            `,
-                                            [
-                                                postId,
-                                                row.id
-                                            ],
-                                            err => {
-                                                if (err) {
-                                                    console.error(
-                                                        "Errore collegamento tag:",
-                                                        err.message
-                                                    );
-                                                }
-                                            }
-                                        );
+                                row.id,
+                                err => {
+                                    if (err) {
+                                        console.error("Errore collegamento tag:", err.message);
                                     }
-                                );
-                            }
-                        );
+                                }
+                            );
+                        });
                     });
-                }
+                });
 
                 res.json({
-
                     message: "Post creato",
-
                     post_id: postId
-
                 });
-            });
-    }
-);
+            }
+        );
+    });
+});
 
-//GET /posts/:id
+// GET /posts/:id
 router.get("/:id", (req, res) => {
     const postId = req.params.id;
 
-    //select con subquery per ottenere review, tag e screenshot
-    query =
-        `
-        SELECT
-        posts.id,
-        posts.title,
-        posts.steam_link,
-        posts.itch_link,
-        posts.full_descr,
-        users.username,
-        users.id AS user_id,
-        (
-            SELECT json_group_array(tags.name)
-            FROM tags
-            JOIN post_tags ON tags.id = post_tags.tag_id
-            WHERE post_tags.post_id = posts.id
-        ) AS tags,
-        (
-            SELECT json_group_array(
-                json_object(
-                    'id', reviews.id,
-                    'username', users.username,
-                    'is_positive', reviews.is_positive,
-                    'comment', reviews.comment
-                )
-            )
-            FROM reviews
-            JOIN users ON reviews.user_id = users.id
-            WHERE reviews.post_id = posts.id
-        ) AS reviews,
-        (
-            SELECT json_group_array(
-                json_object(
-                    'id', screenshots.id,
-                    'mime_type', screenshots.mime_type
-                )
-            )
-            FROM screenshots
-            WHERE screenshots.post_id = posts.id
-        ) AS screenshots
-
-        FROM posts
-        JOIN users ON posts.user_id = users.id
-        WHERE posts.id = ?
-        ORDER BY created_at desc
-    `;
-
-    db.get(query, [postId],
-        (err, post) => {
-            if (err) {
-                res.status(500).json({
-                    error: err.message
-                });
-                return;
-            }
-
-            if (!post) {
-                res.status(404).json({
-                    error: "Post not found"
-                });
-                return;
-            }
-
-            post.tags = JSON.parse(post.tags);
-            post.reviews = JSON.parse(post.reviews);
-            post.screenshots = JSON.parse(post.screenshots);
-
-
-            res.json(post);
+    if (!isValidId(postId)) {
+        return res.status(400).json({
+            error: "ID del post non valido."
         });
-});
+    }
 
-//DELETE /posts/:id
-router.delete("/:id", admin, (req,res)=>{
-
-    const postId = req.params.id;
-
-    db.run(
-        `
-        DELETE FROM posts
-        WHERE id = ?
-        `,
-        [postId],
-        function(err){
-
-            if(err){
-
-                return res.status(500).json({
-                    error: err.message
-                });
-
-            }
-
-            if(this.changes === 0){
-
-                return res.status(404).json({
-                    error:"Post non trovato"
-                });
-
-            }
-
-            res.json({
-                message:"Post eliminato"
+    postsDAO.getPostById(postId, (err, post) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
             });
         }
-    );
+
+        if (!post) {
+            return res.status(404).json({
+                error: "Post not found"
+            });
+        }
+
+        post.tags = JSON.parse(post.tags || "[]");
+        post.reviews = JSON.parse(post.reviews || "[]");
+        post.screenshots = JSON.parse(post.screenshots || "[]");
+
+        res.json(post);
+    });
+});
+
+// DELETE /posts/:id
+router.delete("/:id", admin, (req, res) => {
+    const postId = req.params.id;
+
+    if (!isValidId(postId)) {
+        return res.status(400).json({
+            error: "ID del post non valido."
+        });
+    }
+
+    postsDAO.deletePost(postId, (err, changes) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
+            });
+        }
+
+        if (changes === 0) {
+            return res.status(404).json({
+                error: "Post non trovato"
+            });
+        }
+
+        res.json({
+            message: "Post eliminato"
+        });
+    });
 });
 
 module.exports = router;
