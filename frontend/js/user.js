@@ -6,28 +6,147 @@ document.addEventListener("DOMContentLoaded", async () => {
     const id = params.get("id");
 
     if (!id) {
-        console.error("ID del post mancante");
+        console.error("ID utente mancante");
         return;
     }
 
-    const posts = await getUserPosts(id);
+    try {
+        const user = await getUser(id);
+        const posts = await getUserPosts(id);
+        const favorites = await getUserFavorites(id);
 
-    const pageName = document.getElementById("page-name");
+        document.title = `${user.username} - Gamerater`;
 
-    if (posts.length > 0) {
-        pageName.textContent = posts[0].username;
-        document.title = `${posts[0].username} - Gamerater`;
-    } else {
-        pageName.textContent = "Nessun post";
-        document.title `Utente - Gamerater`;
+        document.getElementById("profile-username").textContent =
+            user.username;
+
+        const roleElement =
+            document.getElementById("profile-role");
+
+        if (user.role === 1) {
+            roleElement.textContent = "Amministratore";
+        } else {
+            roleElement.textContent = "Utente";
+        }
+
+        document.getElementById("profile-post-count").textContent =
+            posts.length;
+
+        const postsTab =
+            document.getElementById("posts-tab");
+
+        const favoritesTab =
+            document.getElementById("favorites-tab");
+
+        const postsPanel =
+            document.getElementById("posts-panel");
+
+        const favoritesPanel =
+            document.getElementById("favorites-panel");
+
+        const postsContainer =
+            document.getElementById("posts-container");
+
+        const favoritesContainer =
+            document.getElementById("favorites-container");
+
+
+        function showPosts() {
+
+            postsTab.classList.add("active");
+            favoritesTab.classList.remove("active");
+
+            postsPanel.classList.remove("hidden");
+            favoritesPanel.classList.add("hidden");
+
+            if (postsContainer.children.length > 0) {
+                return;
+            }
+
+            if (posts.length === 0) {
+
+                const message =
+                    document.createElement("p");
+
+                message.className =
+                    "font-chiaro";
+
+                message.textContent =
+                    "Questo utente non ha ancora pubblicato nessun post.";
+
+                postsContainer.appendChild(message);
+
+                return;
+            }
+
+            posts.forEach(post => {
+
+                postsContainer.appendChild(
+                    createPost(post)
+                );
+
+            });
+        }
+
+
+        function showFavorites() {
+
+            postsTab.classList.remove("active");
+            favoritesTab.classList.add("active");
+
+            postsPanel.classList.add("hidden");
+            favoritesPanel.classList.remove("hidden");
+
+            if (favoritesContainer.children.length > 0) {
+                return;
+            }
+
+            if (favorites.length === 0) {
+
+                const message =
+                    document.createElement("p");
+
+                message.className =
+                    "font-chiaro";
+
+                message.textContent =
+                    "Questo utente non ha ancora aggiunto post ai preferiti.";
+
+                favoritesContainer.appendChild(message);
+
+                return;
+            }
+
+            favorites.forEach(post => {
+
+                favoritesContainer.appendChild(
+                    createPost(post)
+                );
+
+            });
+        }
+
+
+        postsTab.addEventListener(
+            "click",
+            showPosts
+        );
+
+        favoritesTab.addEventListener(
+            "click",
+            showFavorites
+        );
+
+
+        showPosts();
+
+    } catch (err) {
+
+        console.error(err);
+
     }
-
-    const container = document.getElementById("post-container");
-
-    posts.forEach(post => {
-        container.append(createPost(post));
-    });
 });
+
 
 function createPost(post) {
 
@@ -36,88 +155,174 @@ function createPost(post) {
         .content
         .cloneNode(true);
 
-    template.querySelector(".title").textContent = post.title;
 
-    const postLink = template.querySelector(".post-link");
-    postLink.href = `post.html?id=${post.id}`;
+    template.querySelector(".title").textContent =
+        post.title;
 
-    const steamLink = template.querySelector(".steam-link")
-    if (post.steam_link){
+
+    template.querySelector(".short-descr").textContent =
+        post.short_descr;
+
+
+    const postLink =
+        template.querySelector(".post-link");
+
+    postLink.href =
+        `post.html?id=${post.id}`;
+
+
+    const steamLink =
+        template.querySelector(".steam-link");
+
+    if (post.steam_link) {
         steamLink.href = post.steam_link;
     } else {
         steamLink.remove();
     }
 
-    const itchLink = template.querySelector(".itch-link")
-    if (post.itch_link){
+
+    const itchLink =
+        template.querySelector(".itch-link");
+
+    if (post.itch_link) {
         itchLink.href = post.itch_link;
     } else {
         itchLink.remove();
     }
 
-    template.querySelector(".short-descr").textContent = post.short_descr;
 
-    const screenshotWrapper = template.querySelector(".screenshot-wrapper-div");
-    const screenshotTrack = template.querySelector(".screenshot-track");
+    const screenshotWrapper =
+        template.querySelector(".screenshot-wrapper-div");
 
-    if(post.screenshots.length != 0) {
+    const screenshotTrack =
+        template.querySelector(".screenshot-track");
+
+
+    if (
+        post.screenshots &&
+        post.screenshots.length > 0
+    ) {
+
         post.screenshots.forEach(screenshot => {
 
-            const img = document.createElement("img");
+            const img =
+                document.createElement("img");
 
-            img.className = "image-small";
-            img.src = `http://localhost:3000/screenshots/${screenshot.id}`;
+            img.src =
+                `http://localhost:3000/screenshots/${screenshot.id}`;
+
+            img.className =
+                "image-small";
+
+            img.alt =
+                `Screenshot di ${post.title}`;
 
             screenshotTrack.appendChild(img);
+
         });
+
     } else {
+
         screenshotWrapper.remove();
+
     }
-    
 
-    const tagContainer = template.querySelector(".tag-container");
 
-    post.tags.forEach(tag => {
-        
-        const a = document.createElement("a");
+    const tagContainer =
+        template.querySelector(".tag-container");
 
-        a.href = `index.html?tag=${tag}`;
-        a.textContent = tag;
 
-        a.className = "card tag-card shadow-sm text-decoration-none px-2 py-1";
+    if (
+        post.tags &&
+        post.tags.length > 0
+    ) {
 
-        tagContainer.appendChild(a);
-    });
+        post.tags.forEach(tag => {
 
-    const reviewContainer = template.querySelector(".review-container");
+            const a =
+                document.createElement("a");
 
-    if(post.reviews.length != 0) {
+            a.href =
+                `../index.html?tag=${encodeURIComponent(tag)}`;
+
+            a.textContent =
+                tag;
+
+            a.className =
+                "card tag-card shadow-sm text-decoration-none px-2 py-1";
+
+            tagContainer.appendChild(a);
+
+        });
+
+    } else {
+
+        tagContainer.remove();
+
+    }
+
+
+    const reviewContainer =
+        template.querySelector(".review-container");
+
+
+    if (
+        post.reviews &&
+        post.reviews.length > 0
+    ) {
+
         post.reviews.forEach(review => {
 
-            const article = document.createElement("article");
+            const article =
+                document.createElement("article");
 
-            const user = document.createElement("h4");
-            const comment = document.createElement("p");
+            article.className =
+                "card px-2 py-2 mb-3";
 
-            comment.className = "my-0";
-            
-            article.className = "card px-2 py-2 mb-3";
-            if(review.is_positive === 1) {
-                article.className += " positiva";
+
+            if (review.is_positive === 1) {
+
+                article.className +=
+                    " positiva font-chiaro";
+
             } else {
-                article.className += " negativa";
+
+                article.className +=
+                    " negativa font-chiaro";
+
             }
 
-            user.textContent = review.username;
-            comment.textContent = review.comment;
+
+            const user =
+                document.createElement("h4");
+
+            user.textContent =
+                review.username;
+
+
+            const comment =
+                document.createElement("p");
+
+            comment.textContent =
+                review.comment;
+
+            comment.className =
+                "my-0";
+
 
             article.appendChild(user);
             article.appendChild(comment);
+
             reviewContainer.appendChild(article);
+
         });
+
     } else {
+
         reviewContainer.remove();
+
     }
+
 
     return template;
 }

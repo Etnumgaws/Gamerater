@@ -38,6 +38,7 @@
     <main class="d-flex justify-content-center align-items-center login-signup-main">
     <!--Fare validation password lunghezza e caratteri speciali etc..-->
     <form id="login-form" class="d-flex flex-column gap-2 card px-3 py-2 dark-bg font-chiaro justify-content-between login-form">
+        <div id="alert-container"></div>
         <div class="d-flex flex-column gap-3">
             <div class="d-flex flex-column gap-2">
                 <label for="email">Email</label>
@@ -50,7 +51,7 @@
         </div>
         <div class="d-flex flex-column align-items-center">
             <button class="btn btn-outline-dark mt-4 mb-2 light-bg font-chiaro signup-button" type="submit">Login</button>
-            <a href="signup.html">Sign up?</a>
+            <a href="signup.html" class="link-utente">Sign up?</a>
         </div>
     </form>
     </main>
@@ -59,7 +60,9 @@
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous">
     </script>
+    
     <script src="../js/api.js"></script>
+    <script src="../js/alerts.js"></script>
     <script src="../js/login.js"></script>
 </body>
 </html>

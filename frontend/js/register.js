@@ -1,42 +1,47 @@
 "use strict";
 
 document
-  .getElementById("registration-form")
-  .addEventListener("submit", async (event) => {
-    event.preventDefault();
+    .getElementById("registration-form")
+    .addEventListener("submit", async (event) => {
 
-    const username = document.getElementById("username").value.trim();
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+        event.preventDefault();
 
-    if (username.length === 0 || email.length === 0 || password.length === 0) {
-      alert("Tutti i campi sono obbligatori");
-      return;
-    }
+        const username = document.getElementById("username").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
 
-    if (username.length < 3 || username.length > 30) {
-      alert("Lo username deve contenere tra 3 e 30 caratteri");
-      return;
-    }
+        if (username.length === 0 || email.length === 0 || password.length === 0) {
+            showAlert("Tutti i campi sono obbligatori");
+            return;
+        }
 
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (username.length < 3 || username.length > 30) {
+            showAlert("Lo username deve contenere tra 3 e 30 caratteri");
+            return;
+        }
 
-    if (!emailRegex.test(email)) {
-      alert("Email non valida");
-      return;
-    }
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-    if (password.length < 8) {
-      alert("La password deve contenere almeno 8 caratteri");
-      return;
-    }
+        if (!emailRegex.test(email)) {
+            showAlert("Email non valida");
+            return;
+        }
 
-    try {
-      await register(username, email, password);
+        if (password.length < 8) {
+            showAlert("La password deve contenere almeno 8 caratteri");
+            return;
+        }
 
-      alert("Registrazione completata con successo");
-      window.location.href = "login.html";
-    } catch (error) {
-      alert(error.message);
-    }
-  });
+        try {
+            await register(username, email, password);
+
+            showAlert("Registrazione completata con successo", "success");
+
+            setTimeout(() => {
+                window.location.href = "login.html";
+            }, 500);
+
+        } catch (error) {
+            showAlert(error.message);
+        }
+    });

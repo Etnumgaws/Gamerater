@@ -143,6 +143,33 @@ router.post("/register", async (req, res) => {
     });
 });
 
+//GET /users/:id
+router.get("/:id", (req, res) => {
+    const userId = req.params.id;
+
+    if (!isValidId(userId)) {
+        return res.status(400).json({
+            error: "ID utente non valido"
+        });
+    }
+
+    usersDAO.getUserProfile(userId, (err, user) => {
+        if (err) {
+            return res.status(500).json({
+                error: err.message
+            });
+        }
+
+        if (!user) {
+            return res.status(404).json({
+                error: "Utente non trovato"
+            });
+        }
+
+        res.json(user);
+    });
+});
+
 // GET /users/:id/posts
 router.get("/:id/posts", (req, res) => {
     const userId = req.params.id;

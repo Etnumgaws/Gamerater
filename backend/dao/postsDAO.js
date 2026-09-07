@@ -6,7 +6,9 @@ function getPosts(conditions, params, callback) {
     let where = "";
 
     if (conditions.length > 0) {
-        where = "WHERE " + conditions.join(" AND ");
+        where =
+            "WHERE " +
+            conditions.join(" AND ");
     }
 
     const query = `
@@ -21,9 +23,27 @@ function getPosts(conditions, params, callback) {
             (
                 SELECT json_group_array(tags.name)
                 FROM tags
-                JOIN post_tags ON tags.id = post_tags.tag_id
+                JOIN post_tags
+                    ON tags.id = post_tags.tag_id
                 WHERE post_tags.post_id = posts.id
             ) AS tags,
+            (
+                SELECT
+                    CASE
+                        WHEN COUNT(*) = 0 THEN 0
+                        ELSE ROUND(
+                            SUM(
+                                CASE
+                                    WHEN reviews.is_positive = 1
+                                    THEN 1
+                                    ELSE 0
+                                END
+                            ) * 100.0 / COUNT(*)
+                        )
+                    END
+                FROM reviews
+                WHERE reviews.post_id = posts.id
+            ) AS positive_percentage,
             (
                 SELECT json_group_array(
                     json_object(
@@ -38,7 +58,8 @@ function getPosts(conditions, params, callback) {
                         reviews.is_positive,
                         reviews.comment
                     FROM reviews
-                    JOIN users ON reviews.user_id = users.id
+                    JOIN users
+                        ON reviews.user_id = users.id
                     WHERE reviews.post_id = posts.id
                     ORDER BY reviews.created_at DESC
                     LIMIT 2
@@ -48,22 +69,37 @@ function getPosts(conditions, params, callback) {
                 SELECT json_group_array(
                     json_object(
                         'id', screenshots.id,
-                        'mime_type', screenshots.mime_type
+                        'mime_type',
+                        screenshots.mime_type
                     )
                 )
                 FROM screenshots
                 WHERE screenshots.post_id = posts.id
             ) AS screenshots
         FROM posts
-        JOIN users ON posts.user_id = users.id
+        JOIN users
+            ON posts.user_id = users.id
         ${where}
         ORDER BY created_at DESC
     `;
 
-    db.all(query, params, callback);
+    db.all(
+        query,
+        params,
+        callback
+    );
 }
 
-function createPost(userId, title, shortDescr, fullDescr, steamLink, itchLink, callback) {
+
+function createPost(
+    userId,
+    title,
+    shortDescr,
+    fullDescr,
+    steamLink,
+    itchLink,
+    callback
+) {
     db.run(
         `
         INSERT INTO posts
@@ -86,12 +122,21 @@ function createPost(userId, title, shortDescr, fullDescr, steamLink, itchLink, c
             itchLink
         ],
         function (err) {
-            callback(err, this ? this.lastID : null);
+            callback(
+                err,
+                this ? this.lastID : null
+            );
         }
     );
 }
 
-function addScreenshot(postId, image, mimeType, callback) {
+
+function addScreenshot(
+    postId,
+    image,
+    mimeType,
+    callback
+) {
     db.run(
         `
         INSERT INTO screenshots
@@ -111,6 +156,7 @@ function addScreenshot(postId, image, mimeType, callback) {
     );
 }
 
+
 function addTag(tag, callback) {
     db.run(
         `
@@ -121,6 +167,7 @@ function addTag(tag, callback) {
         callback
     );
 }
+
 
 function getTagId(tag, callback) {
     db.get(
@@ -134,7 +181,12 @@ function getTagId(tag, callback) {
     );
 }
 
-function addPostTag(postId, tagId, callback) {
+
+function addPostTag(
+    postId,
+    tagId,
+    callback
+) {
     db.run(
         `
         INSERT INTO post_tags
@@ -152,7 +204,11 @@ function addPostTag(postId, tagId, callback) {
     );
 }
 
-function getPostById(postId, callback) {
+
+function getPostById(
+    postId,
+    callback
+) {
     const query = `
         SELECT
             posts.id,
@@ -165,42 +221,72 @@ function getPostById(postId, callback) {
             (
                 SELECT json_group_array(tags.name)
                 FROM tags
-                JOIN post_tags ON tags.id = post_tags.tag_id
+                JOIN post_tags
+                    ON tags.id = post_tags.tag_id
                 WHERE post_tags.post_id = posts.id
             ) AS tags,
+            (
+                SELECT
+                    CASE
+                        WHEN COUNT(*) = 0 THEN 0
+                        ELSE ROUND(
+                            SUM(
+                                CASE
+                                    WHEN reviews.is_positive = 1
+                                    THEN 1
+                                    ELSE 0
+                                END
+                            ) * 100.0 / COUNT(*)
+                        )
+                    END
+                FROM reviews
+                WHERE reviews.post_id = posts.id
+            ) AS positive_percentage,
             (
                 SELECT json_group_array(
                     json_object(
                         'id', reviews.id,
                         'username', users.username,
-                        'is_positive', reviews.is_positive,
+                        'is_positive',
+                            reviews.is_positive,
                         'comment', reviews.comment
                     )
                 )
                 FROM reviews
-                JOIN users ON reviews.user_id = users.id
+                JOIN users
+                    ON reviews.user_id = users.id
                 WHERE reviews.post_id = posts.id
             ) AS reviews,
             (
                 SELECT json_group_array(
                     json_object(
                         'id', screenshots.id,
-                        'mime_type', screenshots.mime_type
+                        'mime_type',
+                            screenshots.mime_type
                     )
                 )
                 FROM screenshots
                 WHERE screenshots.post_id = posts.id
             ) AS screenshots
         FROM posts
-        JOIN users ON posts.user_id = users.id
+        JOIN users
+            ON posts.user_id = users.id
         WHERE posts.id = ?
         ORDER BY created_at DESC
     `;
 
-    db.get(query, [postId], callback);
+    db.get(
+        query,
+        [postId],
+        callback
+    );
 }
 
-function deletePost(postId, callback) {
+
+function deletePost(
+    postId,
+    callback
+) {
     db.run(
         `
         DELETE FROM posts
@@ -208,10 +294,14 @@ function deletePost(postId, callback) {
         `,
         [postId],
         function (err) {
-            callback(err, this ? this.changes : 0);
+            callback(
+                err,
+                this ? this.changes : 0
+            );
         }
     );
 }
+
 
 module.exports = {
     getPosts,

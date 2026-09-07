@@ -1,143 +1,141 @@
 "use strict";
 
 document.addEventListener("DOMContentLoaded", async () => {
+  const params = new URLSearchParams(window.location.search);
 
-    const params = new URLSearchParams(
-        window.location.search
-    );
+  const posts = await getPosts(params.toString());
 
-    const posts = await getPosts(
-        params.toString()
-    );
+  const container = document.getElementById("post-container");
 
-    const container = document.getElementById("post-container");
+  posts.forEach((post) => {
+    container.append(createPostCard(post));
+  });
 
-    posts.forEach((post) => {
-        container.append(createPostCard(post));
+  const overlay = document.getElementById("create-post-overlay");
+  const newPostBtn = document.getElementById("new-post-btn");
+  const closeOverlay = document.getElementById("close-overlay");
+
+  if (newPostBtn && overlay) {
+    newPostBtn.addEventListener("click", () => {
+      overlay.classList.remove("hidden");
     });
+  }
 
-    const overlay = document.getElementById("create-post-overlay");
-    const newPostBtn = document.getElementById("new-post-btn");
-    const closeOverlay = document.getElementById("close-overlay");
-
-    if (newPostBtn && overlay) {
-        newPostBtn.addEventListener("click", () => {
-            overlay.classList.remove("hidden");
-        });
-    }
-
-    if (closeOverlay && overlay) {
-        closeOverlay.addEventListener("click", () => {
-            overlay.classList.add("hidden");
-        });
-    }
-
-    const createPostForm = document.getElementById("create-post-form");
-
-    createPostForm.addEventListener("submit", async (event) => {
-        event.preventDefault();
-
-        const formData = new FormData(createPostForm);
-
-        try {
-            const response = await createPost(formData);
-
-            overlay.classList.add("hidden");
-
-            createPostForm.reset();
-        } catch (err) {
-            console.error(err);
-        }
+  if (closeOverlay && overlay) {
+    closeOverlay.addEventListener("click", () => {
+      overlay.classList.add("hidden");
     });
+  }
+
+  const createPostForm = document.getElementById("create-post-form");
+
+  createPostForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const formData = new FormData(createPostForm);
+
+    try {
+      await createPost(formData);
+
+      showAlert("Post creato con successo", "success", "page-alert-container");
+
+      overlay.classList.add("hidden");
+      createPostForm.reset();
+      window.location.reload();
+    } catch (err) {
+      showAlert(err.message);
+    }
+  });
 });
 
 function createPostCard(post) {
-    const template = document
-        .getElementById("post-template")
-        .content.cloneNode(true);
+  const template = document
+    .getElementById("post-template")
+    .content.cloneNode(true);
 
-    template.querySelector(".title").textContent = post.title;
+  template.querySelector(".title").textContent = post.title;
 
-    const userLink = template.querySelector(".username");
-    userLink.textContent = post.username;
-    userLink.href = `pages/user-page.html?id=${post.user_id}`;
+  
+  const userLink = template.querySelector(".username");
+  userLink.textContent = post.username;
+  userLink.href = `pages/user-page.html?id=${post.user_id}`;
 
-    const postLink = template.querySelector(".post-link");
-    postLink.href = `pages/post.html?id=${post.id}`;
+  const postLink = template.querySelector(".post-link");
+  postLink.href = `pages/post.html?id=${post.id}`;
 
-    const steamLink = template.querySelector(".steam-link");
-    if (post.steam_link) {
-        steamLink.href = post.steam_link;
-    } else {
-        steamLink.remove();
-    }
+  const steamLink = template.querySelector(".steam-link");
+  if (post.steam_link) {
+    steamLink.href = post.steam_link;
+  } else {
+    steamLink.remove();
+  }
 
-    const itchLink = template.querySelector(".itch-link");
-    if (post.itch_link) {
-        itchLink.href = post.itch_link;
-    } else {
-        itchLink.remove();
-    }
+  const itchLink = template.querySelector(".itch-link");
+  if (post.itch_link) {
+    itchLink.href = post.itch_link;
+  } else {
+    itchLink.remove();
+  }
 
-    template.querySelector(".short-descr").textContent = post.short_descr;
+  template.querySelector(".short-descr").textContent = post.short_descr;
 
-    const screenshotWrapper = template.querySelector(".screenshot-wrapper-div");
-    const screenshotTrack = template.querySelector(".screenshot-track");
+  const screenshotWrapper = template.querySelector(".screenshot-wrapper-div");
+  const screenshotTrack = template.querySelector(".screenshot-track");
 
-    if (post.screenshots.length != 0) {
-        post.screenshots.forEach((screenshot) => {
-            const img = document.createElement("img");
+  if (post.screenshots.length != 0) {
+    post.screenshots.forEach((screenshot) => {
+      const img = document.createElement("img");
 
-            img.className = "image-small";
-            img.src = `http://localhost:3000/screenshots/${screenshot.id}`;
+      img.className = "image-small";
+      img.src = `http://localhost:3000/screenshots/${screenshot.id}`;
 
-            screenshotTrack.appendChild(img);
-        });
-    } else {
-        screenshotWrapper.remove();
-    }
-
-    const tagContainer = template.querySelector(".tag-container");
-
-    post.tags.forEach((tag) => {
-        const a = document.createElement("a");
-
-        a.href = `index.html?tag=${tag}`;
-        a.textContent = tag;
-
-        a.className = "card tag-card shadow-sm text-decoration-none px-2 py-1";
-
-        tagContainer.appendChild(a);
+      screenshotTrack.appendChild(img);
     });
+  } else {
+    screenshotWrapper.remove();
+  }
 
-    const reviewContainer = template.querySelector(".review-container");
+  const tagContainer = template.querySelector(".tag-container");
 
-    if (post.reviews.length != 0) {
-        post.reviews.forEach((review) => {
-            const article = document.createElement("article");
+  post.tags.forEach((tag) => {
+    const a = document.createElement("a");
 
-            const user = document.createElement("h4");
-            const comment = document.createElement("p");
+    a.href = `index.html?tag=${tag}`;
+    a.textContent = tag;
 
-            comment.className = "my-0";
+    a.className = "card tag-card shadow-sm text-decoration-none px-2 py-1";
 
-            article.className = "card px-2 py-2 mb-3";
-            if (review.is_positive === 1) {
-                article.className += " positiva";
-            } else {
-                article.className += " negativa";
-            }
+    tagContainer.appendChild(a);
+  });
 
-            user.textContent = review.username;
-            comment.textContent = review.comment;
+  const reviewContainer = template.querySelector(".review-container");
 
-            article.appendChild(user);
-            article.appendChild(comment);
-            reviewContainer.appendChild(article);
-        });
-    } else {
-        reviewContainer.remove();
-    }
+  if (post.reviews.length != 0) {
+    post.reviews.forEach((review) => {
+      const article = document.createElement("article");
 
-    return template;
+      const user = document.createElement("h4");
+      const comment = document.createElement("p");
+
+      comment.className = "my-0";
+
+      article.className = "card px-2 py-2 mb-3";
+      if (review.is_positive === 1) {
+        article.className += " positiva font-chiaro";
+      } else {
+        article.className += " negativa font-chiaro";
+      }
+
+      user.textContent = review.username;
+      comment.textContent = review.comment;
+
+      article.appendChild(user);
+      article.appendChild(comment);
+      reviewContainer.appendChild(article);
+    });
+  } else {
+    reviewContainer.remove();
+  }
+
+  return template;
 }

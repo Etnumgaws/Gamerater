@@ -99,31 +99,26 @@ async function createPost(formData) {
     const data = await response.json();
 
     if (!response.ok) {
-        alert(data.error);
-        return null;
+        throw new Error(data.error);
     }
 
     return data;
 }
 
 async function createReview(data) {
-    const response = await fetch(
-        "http://localhost:3000/reviews",
-        {
-            method: "POST",
-            credentials: "include",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify(data)
-        }
-    );
+    const response = await fetch(`${API_URL}/reviews`, {
+        method: "POST",
+        credentials: "include",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(data)
+    });
 
     const result = await response.json();
 
     if (!response.ok) {
-        alert(result.error);
-        return null;
+        throw new Error(result.error);
     }
 
     return result;
@@ -151,4 +146,133 @@ async function deleteReview(id) {
     );
 
     return await response.json();
+}
+
+async function getUser(user_id) {
+    const response = await fetch(
+        `${API_URL}/users/${user_id}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Errore nel caricamento dell'utente");
+    }
+
+    return await response.json();
+}
+
+async function addFavorite(postId) {
+    const response = await fetch(
+        `${API_URL}/favorites/${postId}`,
+        {
+            method: "POST",
+            credentials: "include"
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error);
+    }
+
+    return data;
+}
+
+async function removeFavorite(postId) {
+    const response = await fetch(
+        `${API_URL}/favorites/${postId}`,
+        {
+            method: "DELETE",
+            credentials: "include"
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error);
+    }
+
+    return data;
+}
+
+async function isFavorite(postId) {
+    const response = await fetch(
+        `${API_URL}/favorites/post/${postId}`,
+        {
+            credentials: "include"
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Errore nel controllo dei preferiti");
+    }
+
+    return await response.json();
+}
+
+async function getUserFavorites(userId) {
+    const response = await fetch(
+        `${API_URL}/favorites/${userId}`
+    );
+
+    if (!response.ok) {
+        throw new Error("Errore nel caricamento dei preferiti");
+    }
+
+    return await response.json();
+}
+
+async function getComments(postId) {
+    const response = await fetch(
+        `${API_URL}/comments/${postId}`
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error);
+    }
+
+    return data;
+}
+
+async function createComment(data) {
+    const response = await fetch(
+        `${API_URL}/comments`,
+        {
+            method: "POST",
+            credentials: "include",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(data)
+        }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.error);
+    }
+
+    return result;
+}
+
+async function deleteComment(commentId) {
+    const response = await fetch(
+        `${API_URL}/comments/${commentId}`,
+        {
+            method: "DELETE",
+            credentials: "include"
+        }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.error);
+    }
+
+    return data;
 }

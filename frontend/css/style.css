@@ -1,6 +1,38 @@
+:root {
+  /* Superfici */
+  --color-bg:         #16130F;
+  --color-surface-1:  #221C16; /* card dei post */
+  --color-surface-2:  #3A2F23; /* header del post, tag, footer */
+  --color-surface-3:  #3F332A; /* hover/elementi ancora più chiari */
+
+  /* Testo */
+  --color-text:        #F5ECDD;
+  --color-text-muted:  #C9BCA8;
+
+  /* Accento (preso dal logo) */
+  --color-accent:      #F2A93B; /* arancio/oro del logo */
+  --color-accent-dark: #C9832A; /* per hover/active */
+
+  /* Review */
+  --color-positive:    #9AB94A;
+  --color-negative:    #C1432B;
+
+  /* Badge per icone piattaforma*/
+  --color-icon-badge:  #F5ECDD;
+}
+
 body {
-    background-color: rgb(27, 25, 25);
-    color:rgb(255, 244, 230);
+    background-color: var(--color-bg);
+    color: var(--color-text);
+}
+
+.nav {
+    background-color: var(--color-surface-2);
+    border-bottom: 2px solid var(--color-accent);
+    position: sticky;
+    top: 0;
+    overflow: hidden;
+    z-index: 1030;
 }
 
 .logos {
@@ -11,38 +43,46 @@ a:focus {
     outline: none;
 }
 
-.nav {
-    background-color: deepskyblue;
+.post {
+    background-color: var(--color-surface-1);
+    color: var(--color-text);
+    overflow: hidden; /* clippa qualsiasi figlio agli angoli arrotondati della card */
+    padding: 0; /* rimuovi p-3 dall'HTML, o sovrascrivilo qui */
 }
 
-.post {
-    background-color: rgb(32, 49, 49);
-    color:rgb(255, 244, 230);
+.post > section,
+.post > footer {
+    padding: 0 1rem 1rem;
 }
 
 .post-header {
-    background-color: rgb(61, 94, 94);
-    color:rgb(255, 244, 230);
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    width: 100%;
+    padding: 0.75rem 1rem;
 }
 
 .font-chiaro{
-    color:rgb(255, 244, 230);
+    color: var(--color-text);
 }
 
 .font-scuro{
-    color:black;
+    color: var(--color-bg);
 }
 
 .link-utente {
     text-decoration: none;
+    color: var(--color-accent);
 }
 
 .link-utente:hover {
     text-decoration: underline;
+    color: var(--color-accent-dark);
 }
 
 .post-review-footer {
-    width: 90vw;
+    width: 100vw;
+    background-color: var(--color-surface-3);
 }
 
 .review-count {
@@ -57,46 +97,83 @@ a:focus {
 
 .screenshot-track {
     display: flex;
-    gap: 10px;
+    gap: 20px;
     overflow-x: auto;
     scroll-behavior: smooth;
-    padding: 10px;
+    padding: 10px 24px 20px 24px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-accent) var(--color-surface-2);
+}
+
+.screenshot-track::-webkit-scrollbar {
+    height: 8px;
+}
+
+.screenshot-track::-webkit-scrollbar-track {
+    background: var(--color-surface-2);
+    border-radius: 4px;
+}
+
+.screenshot-track::-webkit-scrollbar-thumb {
+    background: var(--color-accent);
+    border-radius: 4px;
+}
+
+.screenshot-track::-webkit-scrollbar-thumb:hover {
+    background: var(--color-accent-dark);
 }
 
 .negativa {
-    background-color: rgb(231, 82, 45);
+    background-color: var(--color-surface-2);
+    border-left: 4px solid var(--color-negative);
 }
 
 .positiva {
-    background-color: greenyellow;
+    background-color: var(--color-surface-2);
+    border-left: 4px solid var(--color-positive);
 }
 
 .tag-card {
-    color: rgb(255, 244, 230);
-    background-color:rgb(61, 94, 94);
+    color: var(--color-text);
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-surface-3);
+}
+
+.tag-card:hover {
+    background-color: var(--color-surface-3);
+    border-color: var(--color-accent);
 }
 
 .btn-dark-bg {
-    background-color: rgb(32, 49, 49);
+    background-color: var(--color-surface-1);
+    color: var(--color-text);
 }
 
 .btn-light-bg {
-    background-color: rgb(61, 94, 94);
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.btn-light-bg:hover,
+.btn-dark-bg:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg);
+    border-color: var(--color-accent);
 }
 
 .dark-bg {
-    background-color: rgb(32, 49, 49);
+    background-color: var(--color-surface-1);
 }
 
 .light-bg {
-    background-color: rgb(61, 94, 94);
+    background-color: var(--color-surface-2);
 }
 
 .image-small {
     object-fit: cover;
     border-radius: 8px;
-    width: 240px;
-    height: 140px;
+    width: 320px;
+    height: 180px;
     flex: 0 0 auto;
 }
 
@@ -108,8 +185,21 @@ a:focus {
     flex: 0 0 auto;
 }
 
-.steam-link img, .itch-link img{
+.steam-link, .itch-link {
+    width: 40px;
     height: 40px;
+    background-color: var(--color-icon-badge);
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.steam-link img, .itch-link img{
+    height: 32px;
+    width: 32px;
+    object-fit: contain;
 }
 
 .user-buttons {
@@ -124,12 +214,22 @@ a:focus {
 
 .login-form {
     width: 20vw;
-    height: 35vh;
+}
+
+.login-form input, .signup-form input {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+.login-form input:focus, .signup-form input:focus{
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(242, 169, 59, 0.25);
 }
 
 .signup-form {
     width: 20vw;
-    height: 40vh;
 }
 
 .signup-button {
@@ -152,7 +252,152 @@ a:focus {
     display: none;
 }
 
+.btn-outline-dark {
+    color: var(--color-text);
+    border-color: var(--color-muted);
+}
+
+.btn-outline-dark:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-bg);
+}
+
 .overlay form {
     max-width: 700px;
     width: 90%;
+}
+
+#searchbar,
+#tag-search {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+}
+
+#searchbar::placeholder,
+#tag-search::placeholder {
+    color: var(--color-text-muted);
+}
+
+#searchbar:focus,
+#tag-search:focus {
+    background-color: var(--color-surface-2);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(242, 169, 59, 0.25);
+    color: var(--color-text);
+}
+
+.image-small {
+    transition: transform 0.3s ease;
+}
+
+.image-small:hover {
+    transform: scale(1.12);
+}
+
+.profile-card {
+    background-color: var(--color-surface-2);
+    color: var(--color-text)
+}
+
+#profile-container {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.profile-header {
+    background-color: var(--color-surface-2);
+    padding: 1.25rem 1.5rem;
+}
+
+.profile-body {
+    padding: 1.25rem 1.5rem;
+    text-align: right;
+}
+
+.profile-label, #profile-post-count {
+    display: inline;
+}
+
+.user-main {
+    background-color: var(--color-surface-1);
+    color: var(--color-text);
+    overflow: hidden; /* clippa qualsiasi figlio agli angoli arrotondati della card */
+    padding: 0; /* rimuovi p-3 dall'HTML, o sovrascrivilo qui */
+}
+
+.user-main > .user-post-section {
+    margin: 0 1rem 1rem;
+}
+
+.discussion-tabs {
+    margin-top: 1rem;
+}
+
+.tab-buttons {
+    display: flex;
+    gap: 4px;
+}
+
+.tab-button {
+    border: 1px solid var(--color-surface-3);
+    border-bottom: none;
+    background-color: var(--color-surface-2);
+    color: var(--color-text-muted);
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px 8px 0 0;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    background-color: var(--color-surface-3);
+    color: var(--color-text);
+}
+
+.tab-content {
+    background-color: var(--color-surface-3);
+    border-radius: 0 8px 8px 8px;
+    padding: 1rem;
+}
+
+.tab-panel.hidden {
+    display: none;
+}
+
+#comment-form-container textarea {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    border-color: var(--color-surface-3);
+}
+
+#comment-form-container textarea:focus {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 0.2rem rgba(242, 169, 59, 0.25);
+}
+
+#comment-form-container textarea::placeholder {
+    color: var(--color-text-muted);
+}
+
+.discussion-comment article {
+    background-color: var(--color-surface-2);
+    color: var(--color-text);
+    border-color: var(--color-surface-3);
+    padding: 1rem !important;
+    border-radius: 8px;
+    border: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.discussion-comment {
+    margin-bottom: 1rem;
+}
+
+.comment-replies {
+    margin-left: 2rem;
+    margin-top: 1rem;
 }

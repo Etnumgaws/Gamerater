@@ -2,7 +2,10 @@
 
 const db = require("../db/database");
 
-function getPostById(postId, callback) {
+function getPostById(
+    postId,
+    callback
+) {
     db.get(
         `
         SELECT id
@@ -14,7 +17,32 @@ function getPostById(postId, callback) {
     );
 }
 
-function createReview(postId, userId, isPositive, comment, callback) {
+
+function getReviewById(
+    reviewId,
+    callback
+) {
+    db.get(
+        `
+        SELECT
+            id,
+            user_id
+        FROM reviews
+        WHERE id = ?
+        `,
+        [reviewId],
+        callback
+    );
+}
+
+
+function createReview(
+    postId,
+    userId,
+    isPositive,
+    comment,
+    callback
+) {
     db.run(
         `
         INSERT INTO reviews
@@ -33,12 +61,19 @@ function createReview(postId, userId, isPositive, comment, callback) {
             comment
         ],
         function (err) {
-            callback(err, this ? this.lastID : null);
+            callback(
+                err,
+                this ? this.lastID : null
+            );
         }
     );
 }
 
-function deleteReview(reviewId, callback) {
+
+function deleteReview(
+    reviewId,
+    callback
+) {
     db.run(
         `
         DELETE FROM reviews
@@ -46,13 +81,18 @@ function deleteReview(reviewId, callback) {
         `,
         [reviewId],
         function (err) {
-            callback(err, this ? this.changes : 0);
+            callback(
+                err,
+                this ? this.changes : 0
+            );
         }
     );
 }
 
+
 module.exports = {
     getPostById,
+    getReviewById,
     createReview,
     deleteReview
 };

@@ -94,9 +94,26 @@ function getUserPosts(userId, callback) {
     );
 }
 
+function getUserProfile(userId, callback) {
+    db.get(
+        `
+        SELECT
+            id,
+            username,
+            role
+        FROM users
+        WHERE id = ?
+        `,
+        [userId],
+        callback
+    );
+}
+
 module.exports = {
     getUserByUsernameOrEmail,
     createUser,
     getUserById,
-    getUserPosts
+    getUserPosts,
+    getUserProfile
 };
+

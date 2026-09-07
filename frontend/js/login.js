@@ -1,24 +1,29 @@
 "use strict";
 
 document
-  .getElementById("login-form")
-  .addEventListener("submit", async (event) => {
-    event.preventDefault();
+    .getElementById("login-form")
+    .addEventListener("submit", async (event) => {
 
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
+        event.preventDefault();
 
-    if (email.length === 0 || password.length === 0) {
-      alert("Tutti i campi sono obbligatori");
-      return;
-    }
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value;
 
-    try {
-      await login(email, password);
+        if (email.length === 0 || password.length === 0) {
+            showAlert("Tutti i campi sono obbligatori");
+            return;
+        }
 
-      alert("Login effettuato con successo");
-      window.location.href = "../index.html";
-    } catch (error) {
-      alert(error.message);
-    }
-  });
+        try {
+            await login(email, password);
+
+            showAlert("Login effettuato con successo", "success");
+
+            setTimeout(() => {
+                window.location.href = "../index.html";
+            }, 500);
+
+        } catch (error) {
+            showAlert(error.message);
+        }
+    });

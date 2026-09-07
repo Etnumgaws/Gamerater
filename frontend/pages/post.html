@@ -1,125 +1,257 @@
-<!DOCTYPE html>
+<!doctype html>
 <html>
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="shortcut icon" href="../assets/logo.svg" type="image/x-icon">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
-        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="../css/style.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="shortcut icon" href="../assets/logo.svg" type="image/x-icon" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
     <title>NomePost</title>
-</head>
+  </head>
 
-<body>
+  <body>
     <header class="d-flex align-items-center p-3 nav">
+      <!--Sinistra-->
+      <div class="d-flex align-items-center gap-2 logos">
+        <a href="../index.html">
+          <img src="../assets/logo.svg" alt="app logo" />
+        </a>
+        <a href="../index.html">
+          <img src="../assets/name.svg" alt="app name" />
+        </a>
+      </div>
 
-        <!--Sinistra-->
-        <div class="d-flex align-items-center gap-2 logos">
-            <a href="../index.html">
-                <img src="../assets/logo.svg" alt="app logo">
-            </a>
-            <a href="../index.html">
-                <img src="../assets/name.svg" alt="app name">
-            </a>
-        </div>
+      <!--Centro-->
+      <div class="d-flex justify-content-center flex-grow-1"></div>
 
-        <!--Centro-->
-        <div class="d-flex justify-content-center flex-grow-1">
-        </div>
-
-        <!--Destra-->
-        <div id="user-buttons" class="user-buttons gap-2">
-        </div>
+      <!--Destra-->
+      <div id="user-buttons" class="user-buttons gap-2"></div>
     </header>
 
-    <main id="post-container" class="card mx-4 my-4 shadow-sm px-3 py-3 post shadow-lg">
-        
-    </main>
+    <main
+      id="post-container"
+      class="card mx-4 my-4 shadow-sm px-3 py-3 post shadow-lg"
+    ></main>
 
     <!--overlay creazione review da rivedere-->
     <section id="review-overlay" class="overlay hidden">
-        <form id="review-form" class="form-control d-flex flex-column gap-4 dark-bg font-chiaro">
-            <div class="d-flex justify-content-between">
-                <div>
-                    <input type="radio" name="review" id="positive" value="positive" autocomplete="off" class="btn-check"
-                    required checked>
-                    <label for="positive" class="btn btn-outline-success px-3 py-2">Recensione Positiva</label>
+      <form
+        id="review-form"
+        class="form-control d-flex flex-column gap-4 dark-bg font-chiaro"
+      >
+        <div class="d-flex justify-content-between">
+          <div>
+            <input
+              type="radio"
+              name="review"
+              id="positive"
+              value="positive"
+              autocomplete="off"
+              class="btn-check"
+              required
+              checked
+            />
+            <label for="positive" class="btn btn-outline-success px-3 py-2"
+              >Recensione Positiva</label
+            >
 
-                    <input type="radio" name="review" id="negative" value="negative" autocomplete="off" class="btn-check">
-                    <label for="negative" class="btn btn-outline-danger px-3 py-2">Recensione Negativa</label>
-                </div>
+            <input
+              type="radio"
+              name="review"
+              id="negative"
+              value="negative"
+              autocomplete="off"
+              class="btn-check"
+            />
+            <label for="negative" class="btn btn-outline-danger px-3 py-2"
+              >Recensione Negativa</label
+            >
+          </div>
 
-                <button id="close-review-overlay" class="btn btn-outline-light" type="button">✕</button>
-            </div>
+          <button
+            id="close-review-overlay"
+            class="btn btn-outline-light"
+            type="button"
+          >
+            ✕
+          </button>
+        </div>
 
-            <div>
-                <label for="commento">Commento:</label>
-                <textarea name="commento" id="commento" class="form-control"></textarea>
-
-            </div>
-            <button type="submit" class="py-2 btn btn-outline-dark btn-light-bg font-chiaro">Invia</button>
-        </form>
+        <div>
+          <label for="commento">Commento:</label>
+          <textarea
+            name="commento"
+            id="commento"
+            class="form-control"
+          ></textarea>
+        </div>
+        <button
+          type="submit"
+          class="py-2 btn btn-outline-dark btn-light-bg font-chiaro"
+        >
+          Invia
+        </button>
+      </form>
     </section>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous">
-        </script>
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+      crossorigin="anonymous"
+    ></script>
     <script src="../js/api.js"></script>
     <script src="../js/post.js"></script>
     <script src="../js/header.js"></script>
 
     <template id="post-template">
-        <header class="mb-2 px-2 pt-2 card post-header">
-            <div class="d-flex gap-4 justify-content-between">
-                <div class="d-flex align-items-baseline gap-2">
-                    <h2 class="mb-3 title">Nome Gioco</h2>
-                    <div class="d-flex gap-4">
-                        <span>by</span>
-                        <a class="link-utente font-chiaro username" href="user-page.html"></a>
-                    </div>
-                </div>
-                <div class="d-flex gap-4">
-                    <a class="steam-link" href="https://store.steampowered.com/"><img src="../assets/steam.svg" alt="steam logo"></a>
-                    <a class="itch-link" href="https://itch.io/"><img src="../assets/itchdotio.svg" alt="itch.io logo"></a>
-                    <div id="admin-buttons"></div>
-                </div>
+      <header class="mb-2 px-2 card post-header">
+        <div class="d-flex gap-4 justify-content-between align-items-center">
+          <div class="d-flex align-items-baseline gap-2">
+            <h2 class="mb-3 title">Nome Gioco</h2>
+            <div class="d-flex gap-4">
+              <span>by</span>
+              <a
+                class="link-utente font-chiaro username"
+                href="user-page.html"
+              ></a>
             </div>
-        </header>
-
-        <section>
-            <p class="ps-2 lh-lg long-descr">Long description Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Reprehenderit aut
-                aliquam perferendis harum sit quia dolores laudantium voluptates deleniti. Velit voluptatibus omnis
-                maiores delectus similique nisi harum quibusdam culpa nulla Lorem ipsum dolor sit amet consectetur,
-                adipisicing elit. Aut aliquid ex nesciunt obcaecati qui similique. Velit aliquam hic, labore esse
-                ratione ex aliquid! Accusantium dolor odio id pariatur voluptas quae! Lorem ipsum dolor sit amet
-                consectetur adipisicing elit. Animi labore libero recusandae rerum quisquam omnis maiores mollitia
-                architecto quod, ratione voluptatum aut ipsa soluta, iusto iste esse molestias modi cum! Lorem, ipsum
-                dolor sit amet consectetur adipisicing elit. Animi asperiores eligendi perspiciatis voluptatum! Ab
-                deleniti maiores, modi earum neque voluptates, eum laudantium praesentium suscipit aliquam voluptatem in
-                sed rerum consequuntur.</p>
-            <div class="screenshot-wrapper-div">
-                <h3 class="ms-3">Screenshots</h3>
-                <div class="screenshot-wrapper mb-3">
-                    <div class="screenshot-track">
-                    </div>
-                </div>
-            </div>
-            <h3 class="mb-3 ms-3">Tags:</h3>
-            <div class="d-flex gap-2 mb-3 ms-3 tag-container">
-            </div>
-        </section>
-        <div class="d-flex justify-content-center">
-            <footer class="d-flex flex-column gap-3 card tag-card px-3 py-3 review-container post-review-footer">
-                <div class="d-flex justify-content-between">
-                    <h3 id="review-count" class="review-count" class="mb-3">Recensioni</h3>
-                    <button id="new-review-btn" class="btn btn-outline-dark btn-dark-bg font-chiaro hidden">+ Recensione</button>
-                </div>
-            </footer>
+          </div>
+          <div class="d-flex gap-4">
+            <a class="steam-link" href="https://store.steampowered.com/"
+              ><img src="../assets/steam.svg" alt="steam logo"
+            /></a>
+            <a class="itch-link" href="https://itch.io/"
+              ><img src="../assets/itchdotio.svg" alt="itch.io logo"
+            /></a>
+            <button
+              id="favorite-btn"
+              type="button"
+              class="btn btn-outline-dark btn-dark-bg font-chiaro"
+            >
+              ☆
+            </button>
+            <div id="admin-buttons"></div>
+          </div>
         </div>
-    </template>
-</body>
+      </header>
 
+      <section>
+        <p class="ps-2 lh-lg long-descr">
+          Long description Lorem ipsum dolor sit amet consectetur adipisicing
+          elit. Reprehenderit aut aliquam perferendis harum sit quia dolores
+          laudantium voluptates deleniti. Velit voluptatibus omnis maiores
+          delectus similique nisi harum quibusdam culpa nulla Lorem ipsum dolor
+          sit amet consectetur, adipisicing elit. Aut aliquid ex nesciunt
+          obcaecati qui similique. Velit aliquam hic, labore esse ratione ex
+          aliquid! Accusantium dolor odio id pariatur voluptas quae! Lorem ipsum
+          dolor sit amet consectetur adipisicing elit. Animi labore libero
+          recusandae rerum quisquam omnis maiores mollitia architecto quod,
+          ratione voluptatum aut ipsa soluta, iusto iste esse molestias modi
+          cum! Lorem, ipsum dolor sit amet consectetur adipisicing elit. Animi
+          asperiores eligendi perspiciatis voluptatum! Ab deleniti maiores, modi
+          earum neque voluptates, eum laudantium praesentium suscipit aliquam
+          voluptatem in sed rerum consequuntur.
+        </p>
+        <div class="screenshot-wrapper-div">
+          <h3 class="ms-3">Screenshots</h3>
+          <div class="screenshot-wrapper mb-3">
+            <div class="screenshot-track"></div>
+          </div>
+        </div>
+        <h3 class="mb-3 ms-3">Tags:</h3>
+        <div class="d-flex gap-2 mb-3 ms-3 tag-container"></div>
+      </section>
+      <div class="discussion-tabs">
+        <div class="tab-buttons">
+          <button id="reviews-tab" type="button" class="tab-button active">
+            Recensioni
+          </button>
+
+          <button id="comments-tab" type="button" class="tab-button">
+            Discussione
+          </button>
+        </div>
+
+        <div class="tab-content">
+          <!-- RECENSIONI -->
+          <section id="reviews-panel" class="tab-panel active">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex align-items-center gap-3">
+                <h3 id="review-count" class="review-count mb-0 font-chiaro">
+                  Recensioni
+                </h3>
+
+                <span id="positive-percentage" class="font-chiaro"></span>
+              </div>
+
+              <button
+                id="new-review-btn"
+                type="button"
+                class="btn btn-outline-dark btn-dark-bg font-chiaro hidden"
+              >
+                + Recensione
+              </button>
+            </div>
+
+            <div class="review-container"></div>
+          </section>
+
+          <!-- DISCUSSIONE -->
+          <section id="comments-panel" class="tab-panel hidden">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h3 id="comment-count" class="mb-0 font-chiaro">Discussione</h3>
+
+              <button
+                id="new-comment-btn"
+                type="button"
+                class="btn btn-outline-dark btn-dark-bg font-chiaro hidden"
+              >
+                + Commento
+              </button>
+            </div>
+
+            <div id="comments-container"></div>
+            <div id="comment-form-container" class="mt-3 hidden">
+              <form id="comment-form">
+                <textarea
+                  id="comment-text"
+                  class="form-control mb-2"
+                  rows="4"
+                  maxlength="1000"
+                  placeholder="Scrivi un commento..."
+                  required
+                ></textarea>
+
+                <div class="d-flex gap-2">
+                  <button
+                    type="submit"
+                    class="btn btn-outline-dark btn-dark-bg font-chiaro"
+                  >
+                    Pubblica
+                  </button>
+
+                  <button
+                    id="cancel-comment-btn"
+                    type="button"
+                    class="btn btn-outline-dark btn-dark-bg font-chiaro"
+                  >
+                    Annulla
+                  </button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </div>
+    </template>
+  </body>
 </html>

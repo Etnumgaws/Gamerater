@@ -1,1 +1,2 @@
-select * from users;
+ALTER TABLE comments
+ADD COLUMN parent_id INTEGER REFERENCES comments(id) ON DELETE CASCADE;

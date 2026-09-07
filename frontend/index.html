@@ -13,7 +13,7 @@
 </head>
 
 <body>
-    <header class="d-flex align-items-center p-3 nav">
+    <header class="d-flex align-items-center justify-content-center p-3 nav">
         <!--Sinistra-->
         <div class="d-flex align-items-center gap-2 logos">
             <a href="index.html">
@@ -27,7 +27,7 @@
         <!--Centro-->
         <div class="d-flex justify-content-center flex-grow-1">
             <form id="search-form" class="d-flex gap-2">
-                <input type="search" name="q" id="searchbar" placeholder="Cerca..." class="form-control flex-grow-1" />
+                <input type="search" name="q" id="searchbar" placeholder="Cerca..." class="form-control flex-grow-1 searchbar" />
                 <input 
                     list="tag" 
                     name="tag" 
@@ -49,11 +49,13 @@
     <main class="container my-4">
         <header class="mb-5">
             <h1>Post piu recenti</h1>
+            <p>Scopri gli ultimi giochi condivisi dalla community</p>
         </header>
 
         <!-- Esempio di post da creare con il js in futuro-->
         <section id="post-container" class="post-container d-flex flex-column gap-4 align-items-stretch"></section>
     </main>
+    <div id="page-alert-container"></div>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
         crossorigin="anonymous"></script>
@@ -65,6 +67,8 @@
                 <h2>Crea Post</h2>
                 <button id="close-overlay" class="btn btn-outline-light" type="button">✕</button>
             </div>
+
+            <div id="alert-container"></div>
 
             <fieldset class="d-flex">
                 <textarea type="text" name="title" id="title" placeholder="Nome del gioco"
@@ -99,12 +103,13 @@
     </section>
 
     <script src="js/api.js"></script>
+    <script src="js/alerts.js"></script>
     <script src="js/index.js"></script>
     <script src="js/header.js"></script>
 
     <template id="post-template">
-        <article class="post card shadow-lg rounded-3 p-3">
-            <header class="post-header mb-2 px-2 pt-2 card">
+        <article class="post card shadow-lg rounded-3">
+            <header class="post-header mb-2">
                 <div class="d-flex gap-4 justify-content-between">
                     <div class="d-flex align-items-baseline gap-2">
                         <h2 class="title mb-3">Nome Gioco</h2>
@@ -115,7 +120,6 @@
                     </div>
                     <div class="d-flex gap-4 align-items-center">
                         <a class="post-link btn btn-outline-light" href="pages/post.html">Apri post</a>
-                        <!-- Il link puntera alla pagina del gioco sulla piattaforma non alla pagina della piattaforma-->
                         <a class="steam-link" href="https://store.steampowered.com/"><img src="assets/steam.svg"/></a>
                         <a class="itch-link" href="https://itch.io/"><img src="assets/itchdotio.svg" alt="itch.io logo"/></a>
                     </div>
