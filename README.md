@@ -98,13 +98,13 @@ Install the backend dependencies:
 ```bash
 cd backend
 npm install
+```
 
 ### Environment Configuration
 
 Create a `.env` file inside the `backend` directory using `.env.example` as a template.
 
 Replace the placeholder session secret with a randomly generated value before starting the server.
-```
 
 ### Running the application
 
