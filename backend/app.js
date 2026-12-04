@@ -24,7 +24,7 @@ app.use(cors({
 }));
 app.use(express.json());
 app.use(session({
-    secret: "cod1c3segret!ssim0",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
